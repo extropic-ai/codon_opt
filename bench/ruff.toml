@@ -1,0 +1,2 @@
+# Formatting for the benchmark script only; the rest of the repository has no ruff configuration.
+line-length = 120

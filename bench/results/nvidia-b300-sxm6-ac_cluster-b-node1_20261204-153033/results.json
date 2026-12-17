@@ -1,0 +1,1707 @@
+{
+  "schema": 1,
+  "label": "nvidia-b300-sxm6-ac_cluster-b-node1_20261204-153033",
+  "quick": false,
+  "device": "gpu",
+  "started": "2026-12-04T15:30:33-08:00",
+  "finished": "2026-12-04T15:51:10-08:00",
+  "environment": {
+    "command": {
+      "argv": [
+        "bench/gpu_energy_benchmark.py"
+      ],
+      "cwd": "<repo>",
+      "executable": "<repo>/.venv/bin/python"
+    },
+    "code": {
+      "commit": null,
+      "branch": null,
+      "dirty": null,
+      "diff_file": null,
+      "untracked": null,
+      "script_snapshot": "benchmark_script_snapshot.py"
+    },
+    "uv_lock_sha256": "0b96e3ba59b18667152990f1522bc487a5c40462e76823805e8deee22e4449a3",
+    "python": "3.12.3",
+    "packages": {
+      "jax": "0.11.2",
+      "jaxlib": "0.11.2",
+      "jax-cuda12-plugin": "0.11.2",
+      "jax-cuda13-plugin": null,
+      "thrml": "0.1.4",
+      "equinox": "0.13.8",
+      "numpy": "2.5.3",
+      "nvidia-ml-py": "13.615.71"
+    },
+    "variables": {
+      "CUDA_VISIBLE_DEVICES": "GPU-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "SLURM_JOB_CPUS_PER_NODE": "14",
+      "SLURM_JOB_NUM_NODES": "1",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "TF_CPP_MIN_LOG_LEVEL": "1"
+    },
+    "machine": {
+      "hostname": "cluster-b-node1",
+      "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+      "cpu_model": "Intel(R) Xeon(R) 6776P",
+      "cpu_logical_cores": 256,
+      "cpu_cores_usable": 14,
+      "memory_total_gib": 2015.5578384399414
+    }
+  },
+  "gpu": {
+    "name": "NVIDIA B300 SXM6 AC",
+    "uuid": "GPU-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "nvml_index": 0,
+    "driver_version": "580.178.04",
+    "memory_total_mib": 275040.0,
+    "power_limit_w": 1100.0,
+    "power_management_limit_w": 1100.0,
+    "power_default_limit_w": 1100.0,
+    "power_limit_range_w": [
+      200.0,
+      1100.0
+    ],
+    "has_energy_counter": true,
+    "has_instant_power": true,
+    "processes_before_start": [],
+    "jax_binding_verified": true
+  },
+  "cpu_rapl": {
+    "available": false,
+    "reason": "cannot read /sys/class/powercap/intel-rapl:0: [Errno 13] Permission denied: '/sys/class/powercap/intel-rapl:0/energy_uj'",
+    "domains": []
+  },
+  "settings": {
+    "problem": {
+      "sequence": "SARS-CoV-2 spike protein (problem.SPIKE_PROTEIN_SEQ, L = 1273)",
+      "codon_freqs": "ecoli (python_codon_tables e_coli_316407)",
+      "target_gc": 0.5,
+      "weight_usage": 0.1,
+      "weight_gc": 1.0,
+      "weight_repeat": 0.1
+    },
+    "hyperparameters": {
+      "potts": {
+        "n_anneal_steps": 10,
+        "sweeps_per_step": 1,
+        "beta_min": 0.3,
+        "beta_max": 100.0,
+        "gc_coeff_adapt_mult": 1.0
+      },
+      "ising": {
+        "n_anneal_steps": 10,
+        "sweeps_per_step": 2000,
+        "beta_min": 2.0,
+        "beta_max": 200.0,
+        "P_min": 2.0,
+        "P_max": 200.0,
+        "n_const_P_steps": 5,
+        "gc_coeff_adapt_mult": 0.9
+      },
+      "ga": {
+        "pop_size": 200,
+        "n_elite": 10,
+        "n_lucky": 2,
+        "n_generations": 1000,
+        "mutation_rate": 0.003
+      }
+    },
+    "chains": {
+      "potts": [
+        1,
+        8,
+        64,
+        512,
+        4096,
+        32768
+      ],
+      "ising": [
+        1,
+        8,
+        64,
+        512,
+        4096,
+        32768
+      ],
+      "ga": [
+        1,
+        8,
+        64,
+        512,
+        4096
+      ]
+    },
+    "measurement": {
+      "min_seconds": 20.0,
+      "min_reps": 3,
+      "max_call_seconds": 120.0,
+      "ramp_seconds": 3.0,
+      "idle_seconds": 10.0,
+      "idle_settle_seconds": 5.0,
+      "matmul_size": 16384,
+      "sample_interval": 0.1,
+      "seed": 1000
+    },
+    "jax_backend": "gpu",
+    "jax_devices": [
+      "cuda:0"
+    ],
+    "jax_x64": false
+  },
+  "warnings": [
+    "The working tree differs from the recorded commit (or git was unavailable); see code.diff."
+  ],
+  "idle_before_jax": {
+    "duration_s": 5.002236491069198,
+    "gpu": {
+      "n_samples": 51,
+      "energy_counter_j": 942.0789999961853,
+      "mean_power_from_counter_w": 188.3315596290054,
+      "counter_vs_sampled_ratio": 0.9992401098354533,
+      "mean_power_sampled_w": 188.47477976041043,
+      "mean_power_instant_sampled_w": 188.475,
+      "min_power_sampled_w": 188.474,
+      "max_power_sampled_w": 188.475,
+      "mean_utilisation_pct": 0.0,
+      "max_temperature_c": 41.0,
+      "mean_power_w": 188.3315596290054
+    },
+    "cpu_rapl_energy_j": null
+  },
+  "idle_before": {
+    "duration_s": 10.001429698895663,
+    "gpu": {
+      "n_samples": 101,
+      "energy_counter_j": 2427.082000017166,
+      "mean_power_from_counter_w": 242.67350499750646,
+      "counter_vs_sampled_ratio": 0.9995872106718474,
+      "mean_power_sampled_w": 242.77371939802987,
+      "mean_power_instant_sampled_w": 242.682126593057,
+      "min_power_sampled_w": 242.559,
+      "max_power_sampled_w": 242.984,
+      "mean_utilisation_pct": 0.0,
+      "max_temperature_c": 42.0,
+      "mean_power_w": 242.67350499750646
+    },
+    "cpu_rapl_energy_j": null
+  },
+  "idle_after": {
+    "duration_s": 10.001071531325579,
+    "gpu": {
+      "n_samples": 101,
+      "energy_counter_j": 2475.2860000133514,
+      "mean_power_from_counter_w": 247.50207937821517,
+      "counter_vs_sampled_ratio": 0.9992725790480674,
+      "mean_power_sampled_w": 247.68224863529426,
+      "mean_power_instant_sampled_w": 247.52557721919496,
+      "min_power_sampled_w": 246.444,
+      "max_power_sampled_w": 248.384,
+      "mean_utilisation_pct": 0.0,
+      "max_temperature_c": 47.0,
+      "mean_power_w": 247.50207937821517
+    },
+    "cpu_rapl_energy_j": null
+  },
+  "results": [
+    {
+      "algorithm": "potts",
+      "n_chains": 1,
+      "status": "ok",
+      "first_seed": 1000,
+      "compile_and_first_call_s": 2.0282761473208666,
+      "warmup_call_s": [
+        0.0004861569032073021,
+        0.0003795940428972244,
+        0.000362894032150507
+      ],
+      "idle": {
+        "duration_s": 10.001079928595573,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2425.1959998607635,
+          "mean_power_from_counter_w": 242.49341242904435,
+          "counter_vs_sampled_ratio": 0.9996458607064174,
+          "mean_power_sampled_w": 242.57931929781824,
+          "mean_power_instant_sampled_w": 242.5824228131078,
+          "min_power_sampled_w": 242.566,
+          "max_power_sampled_w": 242.598,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 43.0,
+          "mean_power_w": 242.49341242904435
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 59711,
+      "window_s": 20.000832604710013,
+      "time_per_call_s": 0.000334960603652761,
+      "call_time_s": {
+        "mean": 0.00033273203145909203,
+        "median": 0.00032987911254167557,
+        "min": 0.00030477484688162804,
+        "max": 0.009474669117480516,
+        "std": 5.878641953429789e-05
+      },
+      "readings": {
+        "duration_s": 20.000832604710013,
+        "gpu": {
+          "n_samples": 201,
+          "energy_counter_j": 4925.903000116348,
+          "mean_power_from_counter_w": 246.28489710755056,
+          "counter_vs_sampled_ratio": 0.9997218119043118,
+          "mean_power_sampled_w": 246.35342969902482,
+          "mean_power_instant_sampled_w": 246.38432962604838,
+          "min_power_sampled_w": 245.873,
+          "max_power_sampled_w": 246.447,
+          "mean_utilisation_pct": 72.78109452736318,
+          "max_temperature_c": 43.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 69773,
+      "quality": {
+        "n_chains_scored": 1,
+        "mean": 234.91122436523438,
+        "std": 0.0,
+        "best": 234.91122436523438,
+        "worst": 234.91122436523438,
+        "all_finite": true,
+        "paper": {
+          "mean": 234.6,
+          "std": 0.2,
+          "best": 234.0,
+          "tolerance": 1.0,
+          "allowed_deviation_of_mean": 1.6
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 0.08249573780570328,
+        "gpu_above_idle_j_per_call": 0.001269997996652641,
+        "gpu_sampled_j_per_call": 0.08251869352391336,
+        "gpu_time_x_power_limit_j_per_call": 0.3684566640180371,
+        "gpu_measured_j_per_chain": 0.08249573780570328,
+        "gpu_above_idle_j_per_chain": 0.001269997996652641,
+        "gpu_sampled_j_per_chain": 0.08251869352391336,
+        "gpu_time_x_power_limit_j_per_chain": 0.3684566640180371
+      },
+      "time_per_chain_s": 0.000334960603652761
+    },
+    {
+      "algorithm": "potts",
+      "n_chains": 8,
+      "status": "ok",
+      "first_seed": 69774,
+      "compile_and_first_call_s": 1.764460040256381,
+      "warmup_call_s": [
+        0.000545126385986805,
+        0.0004210309125483036,
+        0.00039968593046069145
+      ],
+      "idle": {
+        "duration_s": 10.000873723998666,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2425.189999818802,
+          "mean_power_from_counter_w": 242.49781236605136,
+          "counter_vs_sampled_ratio": 0.9996544597729052,
+          "mean_power_sampled_w": 242.58163407898004,
+          "mean_power_instant_sampled_w": 242.5744150800675,
+          "min_power_sampled_w": 242.559,
+          "max_power_sampled_w": 242.624,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 43.0,
+          "mean_power_w": 242.49781236605136
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 54476,
+      "window_s": 20.000680638942868,
+      "time_per_call_s": 0.00036714664510872436,
+      "call_time_s": {
+        "mean": 0.00036432902515768826,
+        "median": 0.00036127842031419277,
+        "min": 0.0003284611739218235,
+        "max": 0.006735408678650856,
+        "std": 6.058569223880079e-05
+      },
+      "readings": {
+        "duration_s": 20.000680638942868,
+        "gpu": {
+          "n_samples": 201,
+          "energy_counter_j": 5083.289999961853,
+          "mean_power_from_counter_w": 254.15585057961954,
+          "counter_vs_sampled_ratio": 0.9997643859778087,
+          "mean_power_sampled_w": 254.2157473743628,
+          "mean_power_instant_sampled_w": 254.19325327197933,
+          "min_power_sampled_w": 254.086,
+          "max_power_sampled_w": 254.771,
+          "mean_utilisation_pct": 63.776119402985074,
+          "max_temperature_c": 43.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 132298,
+      "quality": {
+        "n_chains_scored": 8,
+        "mean": 234.55389404296875,
+        "std": 0.235870361328125,
+        "best": 234.15240478515625,
+        "worst": 234.8365020751953,
+        "all_finite": true,
+        "paper": {
+          "mean": 234.6,
+          "std": 0.2,
+          "best": 234.0,
+          "tolerance": 1.0,
+          "allowed_deviation_of_mean": 1.2121320343559643
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 0.09331246787506155,
+        "gpu_above_idle_j_per_call": 0.004280209618660857,
+        "gpu_sampled_j_per_call": 0.09333445878230429,
+        "gpu_time_x_power_limit_j_per_call": 0.40386130961959676,
+        "gpu_measured_j_per_chain": 0.011664058484382693,
+        "gpu_above_idle_j_per_chain": 0.0005350262023326071,
+        "gpu_sampled_j_per_chain": 0.011666807347788036,
+        "gpu_time_x_power_limit_j_per_chain": 0.050482663702449596
+      },
+      "time_per_chain_s": 4.5893330638590545e-05
+    },
+    {
+      "algorithm": "potts",
+      "n_chains": 64,
+      "status": "ok",
+      "first_seed": 132299,
+      "compile_and_first_call_s": 2.29842918086797,
+      "warmup_call_s": [
+        0.0006328648887574673,
+        0.0004897392354905605,
+        0.0004726480692625046
+      ],
+      "idle": {
+        "duration_s": 10.000996110960841,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2425.614000082016,
+          "mean_power_from_counter_w": 242.53724060782343,
+          "counter_vs_sampled_ratio": 0.9996760223406739,
+          "mean_power_sampled_w": 242.61584272066352,
+          "mean_power_instant_sampled_w": 242.64850937760045,
+          "min_power_sampled_w": 242.566,
+          "max_power_sampled_w": 242.714,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 43.0,
+          "mean_power_w": 242.53724060782343
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 40829,
+      "window_s": 20.001043256372213,
+      "time_per_call_s": 0.0004898734540736293,
+      "call_time_s": {
+        "mean": 0.0004856621418361328,
+        "median": 0.0004888679832220078,
+        "min": 0.000415056012570858,
+        "max": 0.009463878348469734,
+        "std": 0.00010820103874124956
+      },
+      "readings": {
+        "duration_s": 20.001043256372213,
+        "gpu": {
+          "n_samples": 201,
+          "energy_counter_j": 6005.297999858856,
+          "mean_power_from_counter_w": 300.2492381463954,
+          "counter_vs_sampled_ratio": 1.0003427752953393,
+          "mean_power_sampled_w": 300.1463553907813,
+          "mean_power_instant_sampled_w": 300.37676049028744,
+          "min_power_sampled_w": 296.734,
+          "max_power_sampled_w": 306.426,
+          "mean_utilisation_pct": 61.318407960199,
+          "max_temperature_c": 45.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 179971,
+      "quality": {
+        "n_chains_scored": 64,
+        "mean": 234.54360961914062,
+        "std": 0.21078909933567047,
+        "best": 234.18971252441406,
+        "worst": 235.52589416503906,
+        "all_finite": true,
+        "paper": {
+          "mean": 234.6,
+          "std": 0.2,
+          "best": 234.0,
+          "tolerance": 1.0,
+          "allowed_deviation_of_mean": 1.075
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 0.14708413137375043,
+        "gpu_above_idle_j_per_call": 0.028271575575709036,
+        "gpu_sampled_j_per_call": 0.14703373184289315,
+        "gpu_time_x_power_limit_j_per_call": 0.5388607994809923,
+        "gpu_measured_j_per_chain": 0.0022981895527148504,
+        "gpu_above_idle_j_per_chain": 0.0004417433683704537,
+        "gpu_sampled_j_per_chain": 0.0022974020600452054,
+        "gpu_time_x_power_limit_j_per_chain": 0.008419699991890505
+      },
+      "time_per_chain_s": 7.654272719900458e-06
+    },
+    {
+      "algorithm": "potts",
+      "n_chains": 512,
+      "status": "ok",
+      "first_seed": 179972,
+      "compile_and_first_call_s": 2.3670071689412,
+      "warmup_call_s": [
+        0.001090147066861391,
+        0.0009568328969180584,
+        0.0009462498128414154
+      ],
+      "idle": {
+        "duration_s": 10.000960366800427,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2435.5230000019073,
+          "mean_power_from_counter_w": 243.52891229195978,
+          "counter_vs_sampled_ratio": 0.9996157182777163,
+          "mean_power_sampled_w": 243.62253197813544,
+          "mean_power_instant_sampled_w": 243.47117906612723,
+          "min_power_sampled_w": 243.182,
+          "max_power_sampled_w": 244.021,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 43.0,
+          "mean_power_w": 243.52891229195978
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 20226,
+      "window_s": 20.001127845142037,
+      "time_per_call_s": 0.0009888820253704162,
+      "call_time_s": {
+        "mean": 0.000985430612448081,
+        "median": 0.0009857132099568844,
+        "min": 0.0008926158770918846,
+        "max": 0.013188441749662161,
+        "std": 0.00011966835337350721
+      },
+      "readings": {
+        "duration_s": 20.001127845142037,
+        "gpu": {
+          "n_samples": 201,
+          "energy_counter_j": 9364.113000154495,
+          "mean_power_from_counter_w": 468.1792483231836,
+          "counter_vs_sampled_ratio": 0.9991663932560098,
+          "mean_power_sampled_w": 468.56985131126714,
+          "mean_power_instant_sampled_w": 468.2618863986715,
+          "min_power_sampled_w": 461.521,
+          "max_power_sampled_w": 482.298,
+          "mean_utilisation_pct": 80.17910447761194,
+          "max_temperature_c": 50.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 203437,
+      "quality": {
+        "n_chains_scored": 512,
+        "mean": 234.5458984375,
+        "std": 0.24829085171222687,
+        "best": 234.0084991455078,
+        "worst": 235.41964721679688,
+        "all_finite": true,
+        "paper": {
+          "mean": 234.6,
+          "std": 0.2,
+          "best": 234.0,
+          "tolerance": 1.0,
+          "allowed_deviation_of_mean": 1.0265165042944955
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 0.4629740433182288,
+        "gpu_above_idle_j_per_call": 0.22215267929470117,
+        "gpu_sampled_j_per_call": 0.4633603035922006,
+        "gpu_time_x_power_limit_j_per_call": 1.0877702279074577,
+        "gpu_measured_j_per_chain": 0.0009042461783559156,
+        "gpu_above_idle_j_per_chain": 0.0004338919517474632,
+        "gpu_sampled_j_per_chain": 0.0009050005929535168,
+        "gpu_time_x_power_limit_j_per_chain": 0.0021245512263817533
+      },
+      "time_per_chain_s": 1.931410205801594e-06
+    },
+    {
+      "algorithm": "potts",
+      "n_chains": 4096,
+      "status": "ok",
+      "first_seed": 203438,
+      "compile_and_first_call_s": 2.863670625258237,
+      "warmup_call_s": [
+        0.004121367819607258,
+        0.003895430825650692,
+        0.0038551916368305683
+      ],
+      "idle": {
+        "duration_s": 10.001269349362701,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2444.813000202179,
+          "mean_power_from_counter_w": 244.45027074068022,
+          "counter_vs_sampled_ratio": 0.9996508366349484,
+          "mean_power_sampled_w": 244.5356536323776,
+          "mean_power_instant_sampled_w": 244.5446067219657,
+          "min_power_sampled_w": 244.509,
+          "max_power_sampled_w": 244.579,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 44.0,
+          "mean_power_w": 244.45027074068022
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 5061,
+      "window_s": 20.00149647705257,
+      "time_per_call_s": 0.00395208387217004,
+      "call_time_s": {
+        "mean": 0.003943635111042007,
+        "median": 0.003936198074370623,
+        "min": 0.0038182130083441734,
+        "max": 0.012682845816016197,
+        "std": 0.0001271486196022654
+      },
+      "readings": {
+        "duration_s": 20.00149647705257,
+        "gpu": {
+          "n_samples": 201,
+          "energy_counter_j": 13947.957000017166,
+          "mean_power_from_counter_w": 697.3456719110721,
+          "counter_vs_sampled_ratio": 1.0000420719733847,
+          "mean_power_sampled_w": 697.316334436809,
+          "mean_power_instant_sampled_w": 697.3083078823105,
+          "min_power_sampled_w": 689.193,
+          "max_power_sampled_w": 701.008,
+          "mean_utilisation_pct": 92.08457711442786,
+          "max_temperature_c": 57.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 209264,
+      "quality": {
+        "n_chains_scored": 4096,
+        "mean": 234.55606079101562,
+        "std": 0.24494153261184692,
+        "best": 233.99801635742188,
+        "worst": 235.80279541015625,
+        "all_finite": true,
+        "paper": {
+          "mean": 234.6,
+          "std": 0.2,
+          "best": 234.0,
+          "tolerance": 1.0,
+          "allowed_deviation_of_mean": 1.009375
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 2.755968583287328,
+        "gpu_above_idle_j_per_call": 1.7898806107454857,
+        "gpu_sampled_j_per_call": 2.7558526391284426,
+        "gpu_time_x_power_limit_j_per_call": 4.347292259387044,
+        "gpu_measured_j_per_chain": 0.0006728438924041328,
+        "gpu_above_idle_j_per_chain": 0.0004369825709827846,
+        "gpu_sampled_j_per_chain": 0.0006728155857247174,
+        "gpu_time_x_power_limit_j_per_chain": 0.001061350649264415
+      },
+      "time_per_chain_s": 9.648642266040136e-07
+    },
+    {
+      "algorithm": "potts",
+      "n_chains": 32768,
+      "status": "ok",
+      "first_seed": 209265,
+      "compile_and_first_call_s": 3.231173276901245,
+      "warmup_call_s": [
+        0.027919098734855652,
+        0.02681412873789668,
+        0.026785349939018488
+      ],
+      "idle": {
+        "duration_s": 10.001238248776644,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2458.7330000400543,
+          "mean_power_from_counter_w": 245.84285854212177,
+          "counter_vs_sampled_ratio": 0.9992675219796877,
+          "mean_power_sampled_w": 246.02306502974594,
+          "mean_power_instant_sampled_w": 246.04090546707513,
+          "min_power_sampled_w": 244.933,
+          "max_power_sampled_w": 246.482,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 46.0,
+          "mean_power_w": 245.84285854212177
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 751,
+      "window_s": 20.00812600273639,
+      "time_per_call_s": 0.026641978698716897,
+      "call_time_s": {
+        "mean": 0.026630622934371472,
+        "median": 0.026628870982676744,
+        "min": 0.02654069010168314,
+        "max": 0.0270132957957685,
+        "std": 4.158959941876033e-05
+      },
+      "readings": {
+        "duration_s": 20.00812600273639,
+        "gpu": {
+          "n_samples": 201,
+          "energy_counter_j": 16366.12400007248,
+          "mean_power_from_counter_w": 817.973857113564,
+          "counter_vs_sampled_ratio": 0.9998435350071274,
+          "mean_power_sampled_w": 818.1018614154794,
+          "mean_power_instant_sampled_w": 819.1986991326852,
+          "min_power_sampled_w": 801.025,
+          "max_power_sampled_w": 822.883,
+          "mean_utilisation_pct": 98.7412935323383,
+          "max_temperature_c": 61.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 210131,
+      "quality": {
+        "n_chains_scored": 32768,
+        "mean": 234.55224609375,
+        "std": 0.2433485984802246,
+        "best": 233.82098388671875,
+        "worst": 236.17332458496094,
+        "all_finite": true,
+        "paper": {
+          "mean": 234.6,
+          "std": 0.2,
+          "best": 234.0,
+          "tolerance": 1.0,
+          "allowed_deviation_of_mean": 1.0033145630368119
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 21.79244207732687,
+        "gpu_above_idle_j_per_call": 15.24270187681599,
+        "gpu_sampled_j_per_call": 21.795852365211847,
+        "gpu_time_x_power_limit_j_per_call": 29.306176568588587,
+        "gpu_measured_j_per_chain": 0.0006650525536293601,
+        "gpu_above_idle_j_per_chain": 0.0004651703453618161,
+        "gpu_sampled_j_per_chain": 0.0006651566273563186,
+        "gpu_time_x_power_limit_j_per_chain": 0.0008943535329769466
+      },
+      "time_per_chain_s": 8.130486663426787e-07
+    },
+    {
+      "algorithm": "ising",
+      "n_chains": 1,
+      "status": "ok",
+      "first_seed": 210132,
+      "compile_and_first_call_s": 9.396539290901273,
+      "warmup_call_s": [
+        0.49265806283801794,
+        0.49248360097408295,
+        0.49247152218595147
+      ],
+      "idle": {
+        "duration_s": 10.001559406984597,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2453.1480000019073,
+          "mean_power_from_counter_w": 245.27655140344908,
+          "counter_vs_sampled_ratio": 0.9992042351187135,
+          "mean_power_sampled_w": 245.47188931230687,
+          "mean_power_instant_sampled_w": 245.35450624221815,
+          "min_power_sampled_w": 244.529,
+          "max_power_sampled_w": 246.46,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 46.0,
+          "mean_power_w": 245.27655140344908
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 41,
+      "window_s": 20.192715365905315,
+      "time_per_call_s": 0.4925052528269589,
+      "call_time_s": {
+        "mean": 0.49248754913441656,
+        "median": 0.49245171481743455,
+        "min": 0.4923674250021577,
+        "max": 0.4927022638730705,
+        "std": 9.898849595667104e-05
+      },
+      "readings": {
+        "duration_s": 20.192715365905315,
+        "gpu": {
+          "n_samples": 203,
+          "energy_counter_j": 4960.796000003815,
+          "mean_power_from_counter_w": 245.67255617240775,
+          "counter_vs_sampled_ratio": 0.9949875785608907,
+          "mean_power_sampled_w": 246.9101740222109,
+          "mean_power_instant_sampled_w": 246.7556100364808,
+          "min_power_sampled_w": 246.44,
+          "max_power_sampled_w": 248.316,
+          "mean_utilisation_pct": 99.9704433497537,
+          "max_temperature_c": 45.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 210183,
+      "quality": {
+        "n_chains_scored": 1,
+        "mean": 242.13442993164062,
+        "std": 0.0,
+        "best": 242.13442993164062,
+        "worst": 242.13442993164062,
+        "all_finite": true,
+        "paper": {
+          "mean": 243.0,
+          "std": 0.8,
+          "best": 240.5,
+          "tolerance": 2.0,
+          "allowed_deviation_of_mean": 4.4
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 120.99502439033694,
+        "gpu_above_idle_j_per_call": 0.19503442885667116,
+        "gpu_sampled_j_per_call": 121.6045576823574,
+        "gpu_time_x_power_limit_j_per_call": 541.7557781096548,
+        "gpu_measured_j_per_chain": 120.99502439033694,
+        "gpu_above_idle_j_per_chain": 0.19503442885667116,
+        "gpu_sampled_j_per_chain": 121.6045576823574,
+        "gpu_time_x_power_limit_j_per_chain": 541.7557781096548
+      },
+      "time_per_chain_s": 0.4925052528269589
+    },
+    {
+      "algorithm": "ising",
+      "n_chains": 8,
+      "status": "ok",
+      "first_seed": 210184,
+      "compile_and_first_call_s": 7.601338484790176,
+      "warmup_call_s": [
+        0.4844420081935823,
+        0.4890342322178185,
+        0.4936712607741356
+      ],
+      "idle": {
+        "duration_s": 10.001087356358767,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2429.8289999961853,
+          "mean_power_from_counter_w": 242.95648197206094,
+          "counter_vs_sampled_ratio": 0.9995168095425815,
+          "mean_power_sampled_w": 243.07393297692258,
+          "mean_power_instant_sampled_w": 243.2040057065173,
+          "min_power_sampled_w": 242.756,
+          "max_power_sampled_w": 243.649,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 43.0,
+          "mean_power_w": 242.95648197206094
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 41,
+      "window_s": 20.241100711282343,
+      "time_per_call_s": 0.49368538320200833,
+      "call_time_s": {
+        "mean": 0.49366968656640225,
+        "median": 0.4936633249744773,
+        "min": 0.49363117339089513,
+        "max": 0.49372519878670573,
+        "std": 2.1274592983146764e-05
+      },
+      "readings": {
+        "duration_s": 20.241100711282343,
+        "gpu": {
+          "n_samples": 204,
+          "energy_counter_j": 5202.648999929428,
+          "mean_power_from_counter_w": 257.0338972242495,
+          "counter_vs_sampled_ratio": 1.0026856156170492,
+          "mean_power_sampled_w": 256.34545187533354,
+          "mean_power_instant_sampled_w": 256.315816641321,
+          "min_power_sampled_w": 256.256,
+          "max_power_sampled_w": 256.454,
+          "mean_utilisation_pct": 98.7843137254902,
+          "max_temperature_c": 43.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 210235,
+      "quality": {
+        "n_chains_scored": 8,
+        "mean": 243.4768524169922,
+        "std": 1.0320911407470703,
+        "best": 241.56825256347656,
+        "worst": 245.0347900390625,
+        "all_finite": true,
+        "paper": {
+          "mean": 243.0,
+          "std": 0.8,
+          "best": 240.5,
+          "tolerance": 2.0,
+          "allowed_deviation_of_mean": 2.848528137423857
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 126.89387804705922,
+        "gpu_above_idle_j_per_call": 6.949814143270487,
+        "gpu_sampled_j_per_call": 126.55400264116602,
+        "gpu_time_x_power_limit_j_per_call": 543.0539215222092,
+        "gpu_measured_j_per_chain": 15.861734755882402,
+        "gpu_above_idle_j_per_chain": 0.8687267679088109,
+        "gpu_sampled_j_per_chain": 15.819250330145753,
+        "gpu_time_x_power_limit_j_per_chain": 67.88174019027615
+      },
+      "time_per_chain_s": 0.06171067290025104
+    },
+    {
+      "algorithm": "ising",
+      "n_chains": 64,
+      "status": "ok",
+      "first_seed": 210236,
+      "compile_and_first_call_s": 8.068388634826988,
+      "warmup_call_s": [
+        1.0252910731360316,
+        1.0252559357322752,
+        1.0253053759224713
+      ],
+      "idle": {
+        "duration_s": 10.001014939974993,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2425.7379999160767,
+          "mean_power_from_counter_w": 242.5491827054647,
+          "counter_vs_sampled_ratio": 0.9996339574186668,
+          "mean_power_sampled_w": 242.63799854478154,
+          "mean_power_instant_sampled_w": 242.61527863867678,
+          "min_power_sampled_w": 242.572,
+          "max_power_sampled_w": 242.825,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 43.0,
+          "mean_power_w": 242.5491827054647
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 20,
+      "window_s": 20.494378542993218,
+      "time_per_call_s": 1.0247189271496608,
+      "call_time_s": {
+        "mean": 1.0246940099168569,
+        "median": 1.0253477268852293,
+        "min": 1.0237047770060599,
+        "max": 1.0255932533182204,
+        "std": 0.0008678609026140157
+      },
+      "readings": {
+        "duration_s": 20.494378542993218,
+        "gpu": {
+          "n_samples": 206,
+          "energy_counter_j": 5730.973999977112,
+          "mean_power_from_counter_w": 279.6363884835368,
+          "counter_vs_sampled_ratio": 1.0000518423046632,
+          "mean_power_sampled_w": 279.6218922402088,
+          "mean_power_instant_sampled_w": 279.50888437612053,
+          "min_power_sampled_w": 279.403,
+          "max_power_sampled_w": 279.82,
+          "mean_utilisation_pct": 98.41747572815534,
+          "max_temperature_c": 44.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 210262,
+      "quality": {
+        "n_chains_scored": 64,
+        "mean": 243.02877807617188,
+        "std": 0.8667308688163757,
+        "best": 241.18460083007812,
+        "worst": 245.10299682617188,
+        "all_finite": true,
+        "paper": {
+          "mean": 243.0,
+          "std": 0.8,
+          "best": 240.5,
+          "tolerance": 2.0,
+          "allowed_deviation_of_mean": 2.3
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 286.54869999885557,
+        "gpu_above_idle_j_per_call": 38.00396171588473,
+        "gpu_sampled_j_per_call": 286.53384542394485,
+        "gpu_time_x_power_limit_j_per_call": 1127.190819864627,
+        "gpu_measured_j_per_chain": 4.477323437482118,
+        "gpu_above_idle_j_per_chain": 0.5938119018106989,
+        "gpu_sampled_j_per_chain": 4.477091334749138,
+        "gpu_time_x_power_limit_j_per_chain": 17.612356560384796
+      },
+      "time_per_chain_s": 0.01601123323671345
+    },
+    {
+      "algorithm": "ising",
+      "n_chains": 512,
+      "status": "ok",
+      "first_seed": 210263,
+      "compile_and_first_call_s": 11.270277586765587,
+      "warmup_call_s": [
+        1.6546176918782294,
+        1.654893449973315,
+        1.6544161229394376
+      ],
+      "idle": {
+        "duration_s": 10.001173853874207,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2428.042999982834,
+          "mean_power_from_counter_w": 242.77580166674838,
+          "counter_vs_sampled_ratio": 0.9995130542220285,
+          "mean_power_sampled_w": 242.89407791248215,
+          "mean_power_instant_sampled_w": 242.86418696047272,
+          "min_power_sampled_w": 242.652,
+          "max_power_sampled_w": 243.539,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 43.0,
+          "mean_power_w": 242.77580166674838
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 12,
+      "window_s": 20.043534784112126,
+      "time_per_call_s": 1.670294565342677,
+      "call_time_s": {
+        "mean": 1.670201839103053,
+        "median": 1.670604496030137,
+        "min": 1.6529107680544257,
+        "max": 1.6854884261265397,
+        "std": 0.015206123464488772
+      },
+      "readings": {
+        "duration_s": 20.043534784112126,
+        "gpu": {
+          "n_samples": 202,
+          "energy_counter_j": 7727.311999797821,
+          "mean_power_from_counter_w": 385.5264095394499,
+          "counter_vs_sampled_ratio": 0.9976254323492504,
+          "mean_power_sampled_w": 386.4440470724529,
+          "mean_power_instant_sampled_w": 386.41940432402936,
+          "min_power_sampled_w": 384.583,
+          "max_power_sampled_w": 388.766,
+          "mean_utilisation_pct": 99.44059405940594,
+          "max_temperature_c": 48.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 210280,
+      "quality": {
+        "n_chains_scored": 512,
+        "mean": 243.02633666992188,
+        "std": 0.8703937530517578,
+        "best": 240.16439819335938,
+        "worst": 245.5196533203125,
+        "all_finite": true,
+        "paper": {
+          "mean": 243.0,
+          "std": 0.8,
+          "best": 240.5,
+          "tolerance": 2.0,
+          "allowed_deviation_of_mean": 2.106066017177982
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 643.9426666498184,
+        "gpu_above_idle_j_per_call": 238.43556452913694,
+        "gpu_sampled_j_per_call": 645.4753916341477,
+        "gpu_time_x_power_limit_j_per_call": 1837.324021876945,
+        "gpu_measured_j_per_chain": 1.2577005208004266,
+        "gpu_above_idle_j_per_chain": 0.4656944619709706,
+        "gpu_sampled_j_per_chain": 1.2606941242854448,
+        "gpu_time_x_power_limit_j_per_chain": 3.588523480228408
+      },
+      "time_per_chain_s": 0.003262294072934916
+    },
+    {
+      "algorithm": "ising",
+      "n_chains": 4096,
+      "status": "ok",
+      "first_seed": 210281,
+      "compile_and_first_call_s": 14.101864732801914,
+      "warmup_call_s": [
+        7.465547525789589,
+        7.465307752136141
+      ],
+      "idle": {
+        "duration_s": 10.001122877001762,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2444.923999786377,
+          "mean_power_from_counter_w": 244.46494957167658,
+          "counter_vs_sampled_ratio": 0.9994077668252855,
+          "mean_power_sampled_w": 244.60981561934716,
+          "mean_power_instant_sampled_w": 244.6119263381488,
+          "min_power_sampled_w": 244.503,
+          "max_power_sampled_w": 245.43,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 45.0,
+          "mean_power_w": 244.46494957167658
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 3,
+      "window_s": 22.406026101205498,
+      "time_per_call_s": 7.468675367068499,
+      "call_time_s": {
+        "mean": 7.468369690856586,
+        "median": 7.46931883180514,
+        "min": 7.46530150109902,
+        "max": 7.470488739665598,
+        "std": 0.002221487848539562
+      },
+      "readings": {
+        "duration_s": 22.406026101205498,
+        "gpu": {
+          "n_samples": 225,
+          "energy_counter_j": 12165.34600019455,
+          "mean_power_from_counter_w": 542.9497379519711,
+          "counter_vs_sampled_ratio": 1.0147904521602737,
+          "mean_power_sampled_w": 535.03630901941,
+          "mean_power_instant_sampled_w": 541.8038403033624,
+          "min_power_sampled_w": 244.512,
+          "max_power_sampled_w": 546.909,
+          "mean_utilisation_pct": 99.10222222222222,
+          "max_temperature_c": 53.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 210286,
+      "quality": {
+        "n_chains_scored": 4096,
+        "mean": 243.00469970703125,
+        "std": 0.876284122467041,
+        "best": 240.33102416992188,
+        "worst": 246.8587646484375,
+        "all_finite": true,
+        "paper": {
+          "mean": 243.0,
+          "std": 0.8,
+          "best": 240.5,
+          "tolerance": 2.0,
+          "allowed_deviation_of_mean": 2.0375
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 4055.1153333981833,
+        "gpu_above_idle_j_per_call": 2229.2859864205593,
+        "gpu_sampled_j_per_call": 3996.0125016605175,
+        "gpu_time_x_power_limit_j_per_call": 8215.54290377535,
+        "gpu_measured_j_per_chain": 0.9900183919429159,
+        "gpu_above_idle_j_per_chain": 0.5442592740284569,
+        "gpu_sampled_j_per_chain": 0.9755889896632123,
+        "gpu_time_x_power_limit_j_per_chain": 2.0057477792420286
+      },
+      "time_per_chain_s": 0.0018234070720382078
+    },
+    {
+      "algorithm": "ising",
+      "n_chains": 32768,
+      "status": "ok",
+      "first_seed": 210287,
+      "compile_and_first_call_s": 57.35300687421113,
+      "warmup_call_s": [
+        50.68014794588089
+      ],
+      "idle": {
+        "duration_s": 10.001278592273593,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2467.4609999656677,
+          "mean_power_from_counter_w": 246.7145552641524,
+          "counter_vs_sampled_ratio": 0.9991641108606889,
+          "mean_power_sampled_w": 246.9209538077086,
+          "mean_power_instant_sampled_w": 246.78759118542055,
+          "min_power_sampled_w": 246.44,
+          "max_power_sampled_w": 248.387,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 47.0,
+          "mean_power_w": 246.7145552641524
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 3,
+      "window_s": 152.1722338180989,
+      "time_per_call_s": 50.7240779393663,
+      "call_time_s": {
+        "mean": 50.72379251926517,
+        "median": 50.698608200997114,
+        "min": 50.665021886117756,
+        "max": 50.807747470680624,
+        "std": 0.06092802057714192
+      },
+      "readings": {
+        "duration_s": 152.1722338180989,
+        "gpu": {
+          "n_samples": 1521,
+          "energy_counter_j": 99023.74000000954,
+          "mean_power_from_counter_w": 650.7346150834513,
+          "counter_vs_sampled_ratio": 1.0016533981641902,
+          "mean_power_sampled_w": 649.6604676588772,
+          "mean_power_instant_sampled_w": 650.7873824357354,
+          "min_power_sampled_w": 246.467,
+          "max_power_sampled_w": 659.509,
+          "mean_utilisation_pct": 99.7975016436555,
+          "max_temperature_c": 58.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 210291,
+      "quality": {
+        "n_chains_scored": 32768,
+        "mean": 243.01803588867188,
+        "std": 0.8729870319366455,
+        "best": 239.94215393066406,
+        "worst": 246.6993865966797,
+        "all_finite": true,
+        "paper": {
+          "mean": 243.0,
+          "std": 0.8,
+          "best": 240.5,
+          "tolerance": 2.0,
+          "allowed_deviation_of_mean": 2.013258252147248
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 33007.91333333651,
+        "gpu_above_idle_j_per_call": 20493.54500334155,
+        "gpu_sampled_j_per_call": 32953.42819565404,
+        "gpu_time_x_power_limit_j_per_call": 55796.48573330293,
+        "gpu_measured_j_per_chain": 1.007321573893326,
+        "gpu_above_idle_j_per_chain": 0.6254133606976792,
+        "gpu_sampled_j_per_chain": 1.00565881944745,
+        "gpu_time_x_power_limit_j_per_chain": 1.70277361246652
+      },
+      "time_per_chain_s": 0.0015479760113332002
+    },
+    {
+      "algorithm": "ga",
+      "n_chains": 1,
+      "status": "ok",
+      "first_seed": 210292,
+      "compile_and_first_call_s": 2.276781978085637,
+      "warmup_call_s": [
+        0.050821336917579174,
+        0.05066794902086258,
+        0.05070556793361902
+      ],
+      "idle": {
+        "duration_s": 10.001200344413519,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2463.680000066757,
+          "mean_power_from_counter_w": 246.33843091073786,
+          "counter_vs_sampled_ratio": 0.9995161563424164,
+          "mean_power_sampled_w": 246.45767789505015,
+          "mean_power_instant_sampled_w": 246.4094194991974,
+          "min_power_sampled_w": 246.026,
+          "max_power_sampled_w": 246.632,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 47.0,
+          "mean_power_w": 246.33843091073786
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 399,
+      "window_s": 20.042491714004427,
+      "time_per_call_s": 0.05023180880702864,
+      "call_time_s": {
+        "mean": 0.05021467177724853,
+        "median": 0.05052075022831559,
+        "min": 0.04959389800205827,
+        "max": 0.05196159100160003,
+        "std": 0.00047107053794007196
+      },
+      "readings": {
+        "duration_s": 20.042491714004427,
+        "gpu": {
+          "n_samples": 202,
+          "energy_counter_j": 6611.196000099182,
+          "mean_power_from_counter_w": 329.8589863195351,
+          "counter_vs_sampled_ratio": 0.9976158859908351,
+          "mean_power_sampled_w": 330.64728714891925,
+          "mean_power_instant_sampled_w": 330.75353633267326,
+          "min_power_sampled_w": 329.562,
+          "max_power_sampled_w": 331.349,
+          "mean_utilisation_pct": 98.00990099009901,
+          "max_temperature_c": 47.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 210754,
+      "quality": {
+        "n_chains_scored": 1,
+        "mean": 234.40147399902344,
+        "std": 0.0,
+        "best": 234.40147399902344,
+        "worst": 234.40147399902344,
+        "all_finite": true,
+        "paper": {
+          "mean": 234.8,
+          "std": 0.4,
+          "best": 233.9,
+          "tolerance": 1.5,
+          "allowed_deviation_of_mean": 2.7
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 16.569413534083164,
+        "gpu_above_idle_j_per_call": 4.195388570751545,
+        "gpu_sampled_j_per_call": 16.60901131062721,
+        "gpu_time_x_power_limit_j_per_call": 55.2549896877315,
+        "gpu_measured_j_per_chain": 16.569413534083164,
+        "gpu_above_idle_j_per_chain": 4.195388570751545,
+        "gpu_sampled_j_per_chain": 16.60901131062721,
+        "gpu_time_x_power_limit_j_per_chain": 55.2549896877315
+      },
+      "time_per_chain_s": 0.05023180880702864
+    },
+    {
+      "algorithm": "ga",
+      "n_chains": 8,
+      "status": "ok",
+      "first_seed": 210755,
+      "compile_and_first_call_s": 3.4858318869955838,
+      "warmup_call_s": [
+        0.1031792601570487,
+        0.10301621677353978,
+        0.10291127022355795
+      ],
+      "idle": {
+        "duration_s": 10.001213651150465,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2443.930999994278,
+          "mean_power_from_counter_w": 244.36344280207896,
+          "counter_vs_sampled_ratio": 0.9995513051429908,
+          "mean_power_sampled_w": 244.47313664116675,
+          "mean_power_instant_sampled_w": 244.42072242659881,
+          "min_power_sampled_w": 244.238,
+          "max_power_sampled_w": 244.541,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 44.0,
+          "mean_power_w": 244.36344280207896
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 195,
+      "window_s": 20.05978800682351,
+      "time_per_call_s": 0.10287070772730005,
+      "call_time_s": {
+        "mean": 0.10284794254753835,
+        "median": 0.10282876715064049,
+        "min": 0.1027600597590208,
+        "max": 0.10401823418214917,
+        "std": 0.00010217166464292783
+      },
+      "readings": {
+        "duration_s": 20.05978800682351,
+        "gpu": {
+          "n_samples": 202,
+          "energy_counter_j": 9553.557000160217,
+          "mean_power_from_counter_w": 476.2541357321669,
+          "counter_vs_sampled_ratio": 1.001917359219595,
+          "mean_power_sampled_w": 475.3427329606573,
+          "mean_power_instant_sampled_w": 475.51733477486675,
+          "min_power_sampled_w": 473.627,
+          "max_power_sampled_w": 476.378,
+          "mean_utilisation_pct": 98.97029702970298,
+          "max_temperature_c": 51.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 210983,
+      "quality": {
+        "n_chains_scored": 8,
+        "mean": 234.39356994628906,
+        "std": 0.3306434750556946,
+        "best": 233.90248107910156,
+        "worst": 234.8396759033203,
+        "all_finite": true,
+        "paper": {
+          "mean": 234.8,
+          "std": 0.4,
+          "best": 233.9,
+          "tolerance": 1.5,
+          "allowed_deviation_of_mean": 1.9242640687119286
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 48.992600000821625,
+        "gpu_above_idle_j_per_call": 23.854759697092156,
+        "gpu_sampled_j_per_call": 48.89884335269181,
+        "gpu_time_x_power_limit_j_per_call": 113.15777850003006,
+        "gpu_measured_j_per_chain": 6.124075000102703,
+        "gpu_above_idle_j_per_chain": 2.9818449621365195,
+        "gpu_sampled_j_per_chain": 6.112355419086477,
+        "gpu_time_x_power_limit_j_per_chain": 14.144722312503758
+      },
+      "time_per_chain_s": 0.012858838465912506
+    },
+    {
+      "algorithm": "ga",
+      "n_chains": 64,
+      "status": "ok",
+      "first_seed": 210984,
+      "compile_and_first_call_s": 4.696668071206659,
+      "warmup_call_s": [
+        0.5822040447965264,
+        0.5819660979323089,
+        0.5819412940181792
+      ],
+      "idle": {
+        "duration_s": 10.001414032187313,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2448.350000143051,
+          "mean_power_from_counter_w": 244.80038445199693,
+          "counter_vs_sampled_ratio": 0.9992064431970618,
+          "mean_power_sampled_w": 244.99480174360508,
+          "mean_power_instant_sampled_w": 245.01847100379993,
+          "min_power_sampled_w": 244.5,
+          "max_power_sampled_w": 246.301,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 45.0,
+          "mean_power_w": 244.80038445199693
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 35,
+      "window_s": 20.43482383992523,
+      "time_per_call_s": 0.5838521097121494,
+      "call_time_s": {
+        "mean": 0.5838048959283957,
+        "median": 0.5838576108217239,
+        "min": 0.5819953246973455,
+        "max": 0.584111740346998,
+        "std": 0.0003282222671843006
+      },
+      "readings": {
+        "duration_s": 20.43482383992523,
+        "gpu": {
+          "n_samples": 206,
+          "energy_counter_j": 13221.667000055313,
+          "mean_power_from_counter_w": 647.0164413271345,
+          "counter_vs_sampled_ratio": 0.9982984045252604,
+          "mean_power_sampled_w": 648.1192781579396,
+          "mean_power_instant_sampled_w": 648.1981722414126,
+          "min_power_sampled_w": 645.13,
+          "max_power_sampled_w": 650.039,
+          "mean_utilisation_pct": 99.86407766990291,
+          "max_temperature_c": 56.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 211028,
+      "quality": {
+        "n_chains_scored": 64,
+        "mean": 234.50192260742188,
+        "std": 0.36505407094955444,
+        "best": 233.65403747558594,
+        "worst": 235.61106872558594,
+        "all_finite": true,
+        "paper": {
+          "mean": 234.8,
+          "std": 0.4,
+          "best": 233.9,
+          "tolerance": 1.5,
+          "allowed_deviation_of_mean": 1.65
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 377.76191428729464,
+        "gpu_above_idle_j_per_call": 234.83469336665095,
+        "gpu_sampled_j_per_call": 378.4058078976284,
+        "gpu_time_x_power_limit_j_per_call": 642.2373206833644,
+        "gpu_measured_j_per_chain": 5.902529910738979,
+        "gpu_above_idle_j_per_chain": 3.669292083853921,
+        "gpu_sampled_j_per_chain": 5.912590748400444,
+        "gpu_time_x_power_limit_j_per_chain": 10.034958135677568
+      },
+      "time_per_chain_s": 0.009122689214252334
+    },
+    {
+      "algorithm": "ga",
+      "n_chains": 512,
+      "status": "ok",
+      "first_seed": 211029,
+      "compile_and_first_call_s": 9.405745691619813,
+      "warmup_call_s": [
+        3.733395352959633,
+        3.733547660987824,
+        3.733274512924254
+      ],
+      "idle": {
+        "duration_s": 10.001542351208627,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2472.9379999637604,
+          "mean_power_from_counter_w": 247.25566448907958,
+          "counter_vs_sampled_ratio": 0.9992055239739255,
+          "mean_power_sampled_w": 247.45225937675238,
+          "mean_power_instant_sampled_w": 247.37023455361134,
+          "min_power_sampled_w": 246.447,
+          "max_power_sampled_w": 248.397,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 47.0,
+          "mean_power_w": 247.25566448907958
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 6,
+      "window_s": 22.403154185973108,
+      "time_per_call_s": 3.733859030995518,
+      "call_time_s": {
+        "mean": 3.733652122396355,
+        "median": 3.733710136031732,
+        "min": 3.733219503890723,
+        "max": 3.7338530640117824,
+        "std": 0.00020457697184371798
+      },
+      "readings": {
+        "duration_s": 22.403154185973108,
+        "gpu": {
+          "n_samples": 225,
+          "energy_counter_j": 15995.767000198364,
+          "mean_power_from_counter_w": 713.9962019372036,
+          "counter_vs_sampled_ratio": 1.0152731736757543,
+          "mean_power_sampled_w": 703.2552621795472,
+          "mean_power_instant_sampled_w": 713.2730892271773,
+          "min_power_sampled_w": 246.447,
+          "max_power_sampled_w": 719.051,
+          "mean_utilisation_pct": 98.64,
+          "max_temperature_c": 59.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 211038,
+      "quality": {
+        "n_chains_scored": 512,
+        "mean": 234.48782348632812,
+        "std": 0.4256024956703186,
+        "best": 233.4810791015625,
+        "worst": 236.110107421875,
+        "all_finite": true,
+        "paper": {
+          "mean": 234.8,
+          "std": 0.4,
+          "best": 233.9,
+          "tolerance": 1.5,
+          "allowed_deviation_of_mean": 1.553033008588991
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 2665.9611666997275,
+        "gpu_above_idle_j_per_call": 1742.7433708823798,
+        "gpu_sampled_j_per_call": 2625.856011784223,
+        "gpu_time_x_power_limit_j_per_call": 4107.24493409507,
+        "gpu_measured_j_per_chain": 5.206955403710405,
+        "gpu_above_idle_j_per_chain": 3.403795646254648,
+        "gpu_sampled_j_per_chain": 5.128625023016061,
+        "gpu_time_x_power_limit_j_per_chain": 8.021962761904433
+      },
+      "time_per_chain_s": 0.007292693419913121
+    },
+    {
+      "algorithm": "ga",
+      "n_chains": 4096,
+      "status": "ok",
+      "first_seed": 211039,
+      "compile_and_first_call_s": 36.18433698499575,
+      "warmup_call_s": [
+        30.211857371032238
+      ],
+      "idle": {
+        "duration_s": 10.001871570013463,
+        "gpu": {
+          "n_samples": 101,
+          "energy_counter_j": 2481.156000137329,
+          "mean_power_from_counter_w": 248.06917213135034,
+          "counter_vs_sampled_ratio": 0.9989766557184592,
+          "mean_power_sampled_w": 248.32329235255273,
+          "mean_power_instant_sampled_w": 248.26902879973653,
+          "min_power_sampled_w": 247.078,
+          "max_power_sampled_w": 249.902,
+          "mean_utilisation_pct": 0.0,
+          "max_temperature_c": 48.0,
+          "mean_power_w": 248.06917213135034
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "reps": 3,
+      "window_s": 90.63631045399234,
+      "time_per_call_s": 30.212103484664112,
+      "call_time_s": {
+        "mean": 30.211800820038963,
+        "median": 30.21215044800192,
+        "min": 30.210113066248596,
+        "max": 30.213138945866376,
+        "std": 0.0012598059770419121
+      },
+      "readings": {
+        "duration_s": 90.63631045399234,
+        "gpu": {
+          "n_samples": 907,
+          "energy_counter_j": 65361.328999996185,
+          "mean_power_from_counter_w": 721.1384562390597,
+          "counter_vs_sampled_ratio": 1.003609076554086,
+          "mean_power_sampled_w": 718.5451717068009,
+          "mean_power_instant_sampled_w": 720.8710328020776,
+          "min_power_sampled_w": 247.077,
+          "max_power_sampled_w": 726.059,
+          "mean_utilisation_pct": 99.77949283351708,
+          "max_temperature_c": 60.0
+        },
+        "cpu_rapl_energy_j": null
+      },
+      "last_seed": 211043,
+      "quality": {
+        "n_chains_scored": 4096,
+        "mean": 234.48501586914062,
+        "std": 0.41605234146118164,
+        "best": 233.4810791015625,
+        "worst": 237.18356323242188,
+        "all_finite": true,
+        "paper": {
+          "mean": 234.8,
+          "std": 0.4,
+          "best": 233.9,
+          "tolerance": 1.5,
+          "allowed_deviation_of_mean": 1.51875
+        },
+        "matches_paper": true
+      },
+      "energy": {
+        "gpu_source": "nvml_energy_counter",
+        "gpu_measured_j_per_call": 21787.109666665394,
+        "gpu_above_idle_j_per_call": 14292.418166878086,
+        "gpu_sampled_j_per_call": 21708.761086011615,
+        "gpu_time_x_power_limit_j_per_call": 33233.31383313052,
+        "gpu_measured_j_per_chain": 5.319118570963231,
+        "gpu_above_idle_j_per_chain": 3.48935990402297,
+        "gpu_sampled_j_per_chain": 5.299990499514554,
+        "gpu_time_x_power_limit_j_per_chain": 8.113602010041632
+      },
+      "time_per_chain_s": 0.007376001827310574
+    }
+  ],
+  "reference_matmul": {
+    "algorithm": "matmul_float32",
+    "n_chains": 1,
+    "matrix_size": 16384,
+    "status": "ok",
+    "relative_rms_error_vs_float64": 0.00029349206981000274,
+    "warmup_call_s": [
+      0.010266524739563465,
+      0.010244665201753378,
+      0.0102071319706738
+    ],
+    "idle": {
+      "duration_s": 10.001240654382855,
+      "gpu": {
+        "n_samples": 101,
+        "energy_counter_j": 2463.0049998760223,
+        "mean_power_from_counter_w": 246.26994639876574,
+        "counter_vs_sampled_ratio": 0.9995326081054243,
+        "mean_power_sampled_w": 246.3851047996933,
+        "mean_power_instant_sampled_w": 246.27045827048582,
+        "min_power_sampled_w": 246.136,
+        "max_power_sampled_w": 246.463,
+        "mean_utilisation_pct": 0.0,
+        "max_temperature_c": 45.0,
+        "mean_power_w": 246.26994639876574
+      },
+      "cpu_rapl_energy_j": null
+    },
+    "reps": 1577,
+    "window_s": 20.002774931956083,
+    "time_per_call_s": 0.012684067807201067,
+    "call_time_s": {
+      "mean": 0.012675751330473885,
+      "median": 0.012642376124858856,
+      "min": 0.01190849207341671,
+      "max": 0.013459575828164816,
+      "std": 0.00027102457213525776
+    },
+    "readings": {
+      "duration_s": 20.002774931956083,
+      "gpu": {
+        "n_samples": 201,
+        "energy_counter_j": 21807.754999876022,
+        "mean_power_from_counter_w": 1090.2364833909287,
+        "counter_vs_sampled_ratio": 1.0001224813411398,
+        "mean_power_sampled_w": 1090.102966117658,
+        "mean_power_instant_sampled_w": 1091.5577181398842,
+        "min_power_sampled_w": 1081.575,
+        "max_power_sampled_w": 1098.329,
+        "mean_utilisation_pct": 98.24875621890547,
+        "max_temperature_c": 68.0
+      },
+      "cpu_rapl_energy_j": null
+    },
+    "energy": {
+      "gpu_source": "nvml_energy_counter",
+      "gpu_measured_j_per_call": 13.828633481214979,
+      "gpu_above_idle_j_per_call": 10.704928782217264,
+      "gpu_sampled_j_per_call": 13.826939939067382,
+      "gpu_time_x_power_limit_j_per_call": 13.952474587921174,
+      "gpu_measured_j_per_chain": 13.828633481214979,
+      "gpu_above_idle_j_per_chain": 10.704928782217264,
+      "gpu_sampled_j_per_chain": 13.826939939067382,
+      "gpu_time_x_power_limit_j_per_chain": 13.952474587921174
+    },
+    "time_per_chain_s": 0.012684067807201067,
+    "flops_per_call": 8796093022208.0,
+    "achieved_flops_per_s": 693475717404651.1,
+    "joules_per_flop": {
+      "gpu_measured": 1.5721336104905935e-12,
+      "gpu_above_idle": 1.2170095012853908e-12,
+      "gpu_sampled": 1.5719410770392848e-12,
+      "gpu_time_x_power_limit": 1.586212714291966e-12
+    }
+  },
+  "published_copy_note": "Host names, user names, home-directory paths, GPU UUIDs, job identifiers and a list of unrelated untracked files were removed or replaced before publication; measurements are unchanged."
+}

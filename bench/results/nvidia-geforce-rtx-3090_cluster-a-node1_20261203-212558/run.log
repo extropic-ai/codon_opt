@@ -1,0 +1,78 @@
+Output directory: <repo>/bench/results/nvidia-geforce-rtx-3090_cluster-a-node1_20261203-212558
+Code: commit 152652a1e8c44a0515b1f63d8a9bd93082d945cf, dirty=False; JAX 0.11.2 on [CudaDevice(id=0)]
+GPU: NVIDIA GeForce RTX 3090 [GPU-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx], driver 570.195.03, limit 370.0 W
+     energy counter: True, instantaneous power field: True
+CPU RAPL energy is not readable (cannot read /sys/class/powercap/intel-rapl:0: [Errno 13] Permission denied: '/sys/class/powercap/intel-rapl:0/energy_uj'); host CPU energy will be missing.
+Measuring idle power for 10 s ...
+  idle: GPU 108.3 W, CPU n/a W
+[potts x1] compiling ...
+[potts x1] 56017 runs in 20.0 s: 357 µs/run, 42.2 mJ/chain, score 234.3 ± 0.0 (best 234.3)
+[potts x8] compiling ...
+[potts x8] 52686 runs in 20.0 s: 380 µs/run, 6.24 mJ/chain, score 234.4 ± 0.2 (best 234.2)
+[potts x64] compiling ...
+[potts x64] 25659 runs in 20.0 s: 779 µs/run, 2.27 mJ/chain, score 234.5 ± 0.2 (best 234.1)
+[potts x512] compiling ...
+[potts x512] 6829 runs in 20.0 s: 2.93 ms/run, 1.58 mJ/chain, score 234.6 ± 0.2 (best 234.0)
+[potts x4096] compiling ...
+[potts x4096] 715 runs in 20.0 s: 28 ms/run, 2.5 mJ/chain, score 234.6 ± 0.2 (best 233.9)
+[potts x32768] compiling ...
+[potts x32768] 89 runs in 20.1 s: 225 ms/run, 2.54 mJ/chain, score 234.6 ± 0.2 (best 233.9)
+[ising x1] compiling ...
+[ising x1] 54 runs in 20.2 s: 375 ms/run, 61 J/chain, score 243.4 ± 0.0 (best 243.4)
+[ising x8] compiling ...
+[ising x8] 37 runs in 20.5 s: 554 ms/run, 12.1 J/chain, score 243.0 ± 0.7 (best 241.6)
+[ising x64] compiling ...
+[ising x64] 21 runs in 20.5 s: 979 ms/run, 3.27 J/chain, score 243.0 ± 0.9 (best 240.9)
+[ising x512] compiling ...
+[ising x512] 8 runs in 21.2 s: 2.65 s/run, 1.89 J/chain, score 243.0 ± 0.9 (best 240.3)
+[ising x4096] compiling ...
+[ising x4096] 3 runs in 53.0 s: 17.7 s/run, 1.59 J/chain, score 243.0 ± 0.9 (best 240.3)
+[ising x32768] skipped: predicted 141 s per run > --max-call-seconds 120
+[ga x1] compiling ...
+[ga x1] 402 runs in 20.0 s: 49.8 ms/run, 13.9 J/chain, score 234.3 ± 0.0 (best 234.3)
+[ga x8] compiling ...
+[ga x8] 106 runs in 20.1 s: 190 ms/run, 8.73 J/chain, score 234.6 ± 0.8 (best 233.9)
+[ga x64] compiling ...
+[ga x64] 16 runs in 21.0 s: 1.31 s/run, 7.56 J/chain, score 234.5 ± 0.4 (best 233.7)
+[ga x512] compiling ...
+[ga x512] 3 runs in 34.2 s: 11.4 s/run, 8.2 J/chain, score 234.5 ± 0.4 (best 233.6)
+[ga x4096] compiling ...
+[ga x4096] 3 runs in 276.2 s: 92.1 s/run, 8.17 J/chain, score 234.5 ± 0.4 (best 233.5)
+Measuring idle power again for 10 s ...
+[matmul_float32 n=16384] ...
+[matmul_float32 n=16384] 37.11 TFLOP/s, 9.89 pJ/FLOP
+
+# Benchmark summary: nvidia-geforce-rtx-3090_cluster-a-node1_20261203-212558
+
+GPU: NVIDIA GeForce RTX 3090 (driver 570.195.03), power limit 370.0 W, idle 108.3 W.
+CPU: AMD Ryzen Threadripper PRO 5965WX 24-Cores; RAPL package energy not readable.
+
+Per-chain columns divide by the number of chains run in parallel in one call. Energies are
+for the whole device (idle power included) unless marked above idle.
+
+| algorithm | chains | time/call | time/chain | mean power | util | energy/call | energy/chain | energy/chain above idle | host CPU energy/chain | score mean ± std (best) | matches paper |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| potts | 1 | 357 µs | 357 µs | 118.2 W | 67% | 42.2 mJ | 42.2 mJ | 3.33 mJ | n/a | 234.3 ± 0.0 (234.3) | yes |
+| potts | 8 | 380 µs | 47.5 µs | 131.5 W | 69% | 49.9 mJ | 6.24 mJ | 1.03 mJ | n/a | 234.4 ± 0.2 (234.2) | yes |
+| potts | 64 | 779 µs | 12.2 µs | 186.7 W | 68% | 146 mJ | 2.27 mJ | 928 µJ | n/a | 234.5 ± 0.2 (234.1) | yes |
+| potts | 512 | 2.93 ms | 5.72 µs | 276.4 W | 88% | 809 mJ | 1.58 mJ | 942 µJ | n/a | 234.6 ± 0.2 (234.0) | yes |
+| potts | 4096 | 28 ms | 6.83 µs | 366.1 W | 96% | 10.2 J | 2.5 mJ | 1.72 mJ | n/a | 234.6 ± 0.2 (233.9) | yes |
+| potts | 32768 | 225 ms | 6.88 µs | 368.7 W | 100% | 83.1 J | 2.54 mJ | 1.73 mJ | n/a | 234.6 ± 0.2 (233.9) | yes |
+| ising | 1 | 375 ms | 375 ms | 162.8 W | 100% | 61 J | 61 J | 17.1 J | n/a | 243.4 ± 0.0 (243.4) | yes |
+| ising | 8 | 554 ms | 69.2 ms | 175.1 W | 100% | 97 J | 12.1 J | 4.14 J | n/a | 243.0 ± 0.7 (241.6) | yes |
+| ising | 64 | 979 ms | 15.3 ms | 213.7 W | 100% | 209 J | 3.27 J | 1.51 J | n/a | 243.0 ± 0.9 (240.9) | yes |
+| ising | 512 | 2.65 s | 5.18 ms | 364.0 W | 100% | 966 J | 1.89 J | 1.28 J | n/a | 243.0 ± 0.9 (240.3) | yes |
+| ising | 4096 | 17.7 s | 4.31 ms | 368.3 W | 99% | 6.51e+03 J | 1.59 J | 1.07 J | n/a | 243.0 ± 0.9 (240.3) | yes |
+| ising | 32768 | skipped_too_slow: predicted 141 s per run > --max-call-seconds 120 |
+| ga | 1 | 49.8 ms | 49.8 ms | 279.8 W | 98% | 13.9 J | 13.9 J | 7.87 J | n/a | 234.3 ± 0.0 (234.3) | yes |
+| ga | 8 | 190 ms | 23.8 ms | 367.5 W | 99% | 69.8 J | 8.73 J | 5.91 J | n/a | 234.6 ± 0.8 (233.9) | yes |
+| ga | 64 | 1.31 s | 20.5 ms | 368.9 W | 100% | 484 J | 7.56 J | 5.09 J | n/a | 234.5 ± 0.4 (233.7) | yes |
+| ga | 512 | 11.4 s | 22.3 ms | 367.8 W | 97% | 4.2e+03 J | 8.2 J | 5.47 J | n/a | 234.5 ± 0.4 (233.6) | yes |
+| ga | 4096 | 92.1 s | 22.5 ms | 363.6 W | 100% | 3.35e+04 J | 8.17 J | 5.29 J | n/a | 234.5 ± 0.4 (233.5) | yes |
+
+Full-load reference (float32 matrix products, n = 16384): 37.11 TFLOP/s, 9.89 pJ per FLOP measured, 6.52 pJ above idle.
+
+Warnings:
+- none
+
+Wrote <repo>/bench/results/nvidia-geforce-rtx-3090_cluster-a-node1_20261203-212558/results.json and summary.md

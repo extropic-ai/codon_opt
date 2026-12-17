@@ -39,4 +39,7 @@ environments = ["sys_platform == 'linux'"]
 default-groups = ["gpu"]
 
 [dependency-groups]
-gpu = ["jax[cuda12]"]
+gpu = [
+    "jax[cuda12]",
+    "nvidia-ml-py>=13.615.71",
+]

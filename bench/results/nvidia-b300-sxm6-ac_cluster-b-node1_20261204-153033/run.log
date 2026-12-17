@@ -1,0 +1,79 @@
+Output directory: <repo>/bench/results/nvidia-b300-sxm6-ac_cluster-b-node1_20261204-153033
+Code: commit None, dirty=None; JAX 0.11.2 on [CudaDevice(id=0)]
+GPU: NVIDIA B300 SXM6 AC [GPU-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx], driver 580.178.04, limit 1100.0 W
+     energy counter: True, instantaneous power field: True
+CPU RAPL energy is not readable (cannot read /sys/class/powercap/intel-rapl:0: [Errno 13] Permission denied: '/sys/class/powercap/intel-rapl:0/energy_uj'); host CPU energy will be missing.
+Measuring idle power for 10 s ...
+  idle: GPU 242.7 W, CPU n/a W
+[potts x1] compiling ...
+[potts x1] 59711 runs in 20.0 s: 335 µs/run, 82.5 mJ/chain, score 234.9 ± 0.0 (best 234.9)
+[potts x8] compiling ...
+[potts x8] 54476 runs in 20.0 s: 367 µs/run, 11.7 mJ/chain, score 234.6 ± 0.2 (best 234.2)
+[potts x64] compiling ...
+[potts x64] 40829 runs in 20.0 s: 490 µs/run, 2.3 mJ/chain, score 234.5 ± 0.2 (best 234.2)
+[potts x512] compiling ...
+[potts x512] 20226 runs in 20.0 s: 989 µs/run, 904 µJ/chain, score 234.5 ± 0.2 (best 234.0)
+[potts x4096] compiling ...
+[potts x4096] 5061 runs in 20.0 s: 3.95 ms/run, 673 µJ/chain, score 234.6 ± 0.2 (best 234.0)
+[potts x32768] compiling ...
+[potts x32768] 751 runs in 20.0 s: 26.6 ms/run, 665 µJ/chain, score 234.6 ± 0.2 (best 233.8)
+[ising x1] compiling ...
+[ising x1] 41 runs in 20.2 s: 493 ms/run, 121 J/chain, score 242.1 ± 0.0 (best 242.1)
+[ising x8] compiling ...
+[ising x8] 41 runs in 20.2 s: 494 ms/run, 15.9 J/chain, score 243.5 ± 1.0 (best 241.6)
+[ising x64] compiling ...
+[ising x64] 20 runs in 20.5 s: 1.02 s/run, 4.48 J/chain, score 243.0 ± 0.9 (best 241.2)
+[ising x512] compiling ...
+[ising x512] 12 runs in 20.0 s: 1.67 s/run, 1.26 J/chain, score 243.0 ± 0.9 (best 240.2)
+[ising x4096] compiling ...
+[ising x4096] 3 runs in 22.4 s: 7.47 s/run, 990 mJ/chain, score 243.0 ± 0.9 (best 240.3)
+[ising x32768] compiling ...
+[ising x32768] 3 runs in 152.2 s: 50.7 s/run, 1.01 J/chain, score 243.0 ± 0.9 (best 239.9)
+[ga x1] compiling ...
+[ga x1] 399 runs in 20.0 s: 50.2 ms/run, 16.6 J/chain, score 234.4 ± 0.0 (best 234.4)
+[ga x8] compiling ...
+[ga x8] 195 runs in 20.1 s: 103 ms/run, 6.12 J/chain, score 234.4 ± 0.3 (best 233.9)
+[ga x64] compiling ...
+[ga x64] 35 runs in 20.4 s: 584 ms/run, 5.9 J/chain, score 234.5 ± 0.4 (best 233.7)
+[ga x512] compiling ...
+[ga x512] 6 runs in 22.4 s: 3.73 s/run, 5.21 J/chain, score 234.5 ± 0.4 (best 233.5)
+[ga x4096] compiling ...
+[ga x4096] 3 runs in 90.6 s: 30.2 s/run, 5.32 J/chain, score 234.5 ± 0.4 (best 233.5)
+Measuring idle power again for 10 s ...
+[matmul_float32 n=16384] ...
+[matmul_float32 n=16384] 693.48 TFLOP/s, 1.57 pJ/FLOP
+
+# Benchmark summary: nvidia-b300-sxm6-ac_cluster-b-node1_20261204-153033
+
+GPU: NVIDIA B300 SXM6 AC (driver 580.178.04), power limit 1100.0 W, idle 242.7 W with the benchmark process alive (188.3 W before it touched the GPU).
+CPU: Intel(R) Xeon(R) 6776P; RAPL package energy not readable.
+
+Per-chain columns divide by the number of chains run in parallel in one call. Energies are
+for the whole device (idle power included) unless marked above idle.
+
+| algorithm | chains | time/call | time/chain | mean power | util | energy/call | energy/chain | energy/chain above idle | host CPU energy/chain | score mean ± std (best) | matches paper |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| potts | 1 | 335 µs | 335 µs | 246.3 W | 73% | 82.5 mJ | 82.5 mJ | 1.27 mJ | n/a | 234.9 ± 0.0 (234.9) | yes |
+| potts | 8 | 367 µs | 45.9 µs | 254.2 W | 64% | 93.3 mJ | 11.7 mJ | 535 µJ | n/a | 234.6 ± 0.2 (234.2) | yes |
+| potts | 64 | 490 µs | 7.65 µs | 300.2 W | 61% | 147 mJ | 2.3 mJ | 442 µJ | n/a | 234.5 ± 0.2 (234.2) | yes |
+| potts | 512 | 989 µs | 1.93 µs | 468.2 W | 80% | 463 mJ | 904 µJ | 434 µJ | n/a | 234.5 ± 0.2 (234.0) | yes |
+| potts | 4096 | 3.95 ms | 965 ns | 697.3 W | 92% | 2.76 J | 673 µJ | 437 µJ | n/a | 234.6 ± 0.2 (234.0) | yes |
+| potts | 32768 | 26.6 ms | 813 ns | 818.0 W | 99% | 21.8 J | 665 µJ | 465 µJ | n/a | 234.6 ± 0.2 (233.8) | yes |
+| ising | 1 | 493 ms | 493 ms | 245.7 W | 100% | 121 J | 121 J | 195 mJ | n/a | 242.1 ± 0.0 (242.1) | yes |
+| ising | 8 | 494 ms | 61.7 ms | 257.0 W | 99% | 127 J | 15.9 J | 869 mJ | n/a | 243.5 ± 1.0 (241.6) | yes |
+| ising | 64 | 1.02 s | 16 ms | 279.6 W | 98% | 287 J | 4.48 J | 594 mJ | n/a | 243.0 ± 0.9 (241.2) | yes |
+| ising | 512 | 1.67 s | 3.26 ms | 385.5 W | 99% | 644 J | 1.26 J | 466 mJ | n/a | 243.0 ± 0.9 (240.2) | yes |
+| ising | 4096 | 7.47 s | 1.82 ms | 542.9 W | 99% | 4.06 kJ | 990 mJ | 544 mJ | n/a | 243.0 ± 0.9 (240.3) | yes |
+| ising | 32768 | 50.7 s | 1.55 ms | 650.7 W | 100% | 33 kJ | 1.01 J | 625 mJ | n/a | 243.0 ± 0.9 (239.9) | yes |
+| ga | 1 | 50.2 ms | 50.2 ms | 329.9 W | 98% | 16.6 J | 16.6 J | 4.2 J | n/a | 234.4 ± 0.0 (234.4) | yes |
+| ga | 8 | 103 ms | 12.9 ms | 476.3 W | 99% | 49 J | 6.12 J | 2.98 J | n/a | 234.4 ± 0.3 (233.9) | yes |
+| ga | 64 | 584 ms | 9.12 ms | 647.0 W | 100% | 378 J | 5.9 J | 3.67 J | n/a | 234.5 ± 0.4 (233.7) | yes |
+| ga | 512 | 3.73 s | 7.29 ms | 714.0 W | 99% | 2.67 kJ | 5.21 J | 3.4 J | n/a | 234.5 ± 0.4 (233.5) | yes |
+| ga | 4096 | 30.2 s | 7.38 ms | 721.1 W | 100% | 21.8 kJ | 5.32 J | 3.49 J | n/a | 234.5 ± 0.4 (233.5) | yes |
+
+Full-load reference (float32 matrix products, n = 16384): 693.48 TFLOP/s, 1.57 pJ per FLOP measured, 1.22 pJ above idle; relative error of the product 2.9e-04.
+
+Warnings:
+- The working tree differs from the recorded commit (or git was unavailable); see code.diff.
+
+Wrote <repo>/bench/results/nvidia-b300-sxm6-ac_cluster-b-node1_20261204-153033/results.json and summary.md

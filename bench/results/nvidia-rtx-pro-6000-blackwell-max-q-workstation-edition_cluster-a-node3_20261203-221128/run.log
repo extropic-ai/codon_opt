@@ -1,0 +1,78 @@
+Output directory: <repo>/bench/results/nvidia-rtx-pro-6000-blackwell-max-q-workstation-edition_cluster-a-node3_20261203-221128
+Code: commit 152652a1e8c44a0515b1f63d8a9bd93082d945cf, dirty=False; JAX 0.11.2 on [CudaDevice(id=0)]
+GPU: NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition [GPU-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx], driver 580.178.04, limit 300.0 W
+     energy counter: True, instantaneous power field: True
+CPU RAPL energy is not readable (cannot read /sys/class/powercap/intel-rapl:0: [Errno 13] Permission denied: '/sys/class/powercap/intel-rapl:0/energy_uj'); host CPU energy will be missing.
+Measuring idle power for 10 s ...
+  idle: GPU 59.4 W, CPU n/a W
+[potts x1] compiling ...
+[potts x1] 65170 runs in 20.0 s: 307 µs/run, 23 mJ/chain, score 234.5 ± 0.0 (best 234.5)
+[potts x8] compiling ...
+[potts x8] 61622 runs in 20.0 s: 325 µs/run, 3.25 mJ/chain, score 234.7 ± 0.2 (best 234.3)
+[potts x64] compiling ...
+[potts x64] 39457 runs in 20.0 s: 507 µs/run, 1.02 mJ/chain, score 234.5 ± 0.3 (best 234.1)
+[potts x512] compiling ...
+[potts x512] 9987 runs in 20.0 s: 2 ms/run, 809 µJ/chain, score 234.5 ± 0.2 (best 234.0)
+[potts x4096] compiling ...
+[potts x4096] 1571 runs in 20.0 s: 12.7 ms/run, 844 µJ/chain, score 234.5 ± 0.2 (best 233.9)
+[potts x32768] compiling ...
+[potts x32768] 212 runs in 20.1 s: 94.7 ms/run, 867 µJ/chain, score 234.5 ± 0.2 (best 233.8)
+[ising x1] compiling ...
+[ising x1] 49 runs in 20.1 s: 411 ms/run, 34.7 J/chain, score 243.3 ± 0.0 (best 243.3)
+[ising x8] compiling ...
+[ising x8] 25 runs in 20.5 s: 820 ms/run, 9.1 J/chain, score 243.1 ± 0.6 (best 242.0)
+[ising x64] compiling ...
+[ising x64] 24 runs in 20.5 s: 856 ms/run, 1.42 J/chain, score 242.8 ± 0.9 (best 241.2)
+[ising x512] compiling ...
+[ising x512] 12 runs in 21.3 s: 1.78 s/run, 745 mJ/chain, score 243.0 ± 0.9 (best 240.7)
+[ising x4096] compiling ...
+[ising x4096] 3 runs in 48.8 s: 16.3 s/run, 1.06 J/chain, score 243.0 ± 0.9 (best 240.1)
+[ising x32768] skipped: predicted 130 s per run > --max-call-seconds 120
+[ga x1] compiling ...
+[ga x1] 455 runs in 20.0 s: 44 ms/run, 6.92 J/chain, score 235.9 ± 0.0 (best 235.9)
+[ga x8] compiling ...
+[ga x8] 235 runs in 20.1 s: 85.5 ms/run, 2.6 J/chain, score 234.8 ± 0.8 (best 233.8)
+[ga x64] compiling ...
+[ga x64] 39 runs in 20.3 s: 520 ms/run, 2.44 J/chain, score 234.5 ± 0.3 (best 233.7)
+[ga x512] compiling ...
+[ga x512] 5 runs in 23.2 s: 4.64 s/run, 2.71 J/chain, score 234.5 ± 0.4 (best 233.6)
+[ga x4096] compiling ...
+[ga x4096] 3 runs in 128.8 s: 42.9 s/run, 3.14 J/chain, score 234.5 ± 0.4 (best 233.5)
+Measuring idle power again for 10 s ...
+[matmul_float32 n=16384] ...
+[matmul_float32 n=16384] 120.91 TFLOP/s, 2.48 pJ/FLOP
+
+# Benchmark summary: nvidia-rtx-pro-6000-blackwell-max-q-workstation-edition_cluster-a-node3_20261203-221128
+
+GPU: NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (driver 580.178.04), power limit 300.0 W, idle 59.4 W.
+CPU: AMD EPYC 9384X 32-Core Processor; RAPL package energy not readable.
+
+Per-chain columns divide by the number of chains run in parallel in one call. Energies are
+for the whole device (idle power included) unless marked above idle.
+
+| algorithm | chains | time/call | time/chain | mean power | util | energy/call | energy/chain | energy/chain above idle | host CPU energy/chain | score mean ± std (best) | matches paper |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| potts | 1 | 307 µs | 307 µs | 75.0 W | 57% | 23 mJ | 23 mJ | 4.8 mJ | n/a | 234.5 ± 0.0 (234.5) | yes |
+| potts | 8 | 325 µs | 40.6 µs | 80.2 W | 54% | 26 mJ | 3.25 mJ | 840 µJ | n/a | 234.7 ± 0.2 (234.3) | yes |
+| potts | 64 | 507 µs | 7.92 µs | 128.8 W | 62% | 65.3 mJ | 1.02 mJ | 547 µJ | n/a | 234.5 ± 0.3 (234.1) | yes |
+| potts | 512 | 2 ms | 3.91 µs | 206.8 W | 77% | 414 mJ | 809 µJ | 575 µJ | n/a | 234.5 ± 0.2 (234.0) | yes |
+| potts | 4096 | 12.7 ms | 3.11 µs | 271.3 W | 94% | 3.46 J | 844 µJ | 656 µJ | n/a | 234.5 ± 0.2 (233.9) | yes |
+| potts | 32768 | 94.7 ms | 2.89 µs | 300.3 W | 99% | 28.4 J | 867 µJ | 689 µJ | n/a | 234.5 ± 0.2 (233.8) | yes |
+| ising | 1 | 411 ms | 411 ms | 84.4 W | 100% | 34.7 J | 34.7 J | 9.12 J | n/a | 243.3 ± 0.0 (243.3) | yes |
+| ising | 8 | 820 ms | 103 ms | 88.7 W | 97% | 72.8 J | 9.1 J | 2.88 J | n/a | 243.1 ± 0.6 (242.0) | yes |
+| ising | 64 | 856 ms | 13.4 ms | 105.8 W | 97% | 90.6 J | 1.42 J | 605 mJ | n/a | 242.8 ± 0.9 (241.2) | yes |
+| ising | 512 | 1.78 s | 3.47 ms | 214.8 W | 99% | 382 J | 745 mJ | 536 mJ | n/a | 243.0 ± 0.9 (240.7) | yes |
+| ising | 4096 | 16.3 s | 3.97 ms | 266.4 W | 99% | 4.33e+03 J | 1.06 J | 808 mJ | n/a | 243.0 ± 0.9 (240.1) | yes |
+| ising | 32768 | skipped_too_slow: predicted 130 s per run > --max-call-seconds 120 |
+| ga | 1 | 44 ms | 44 ms | 157.3 W | 98% | 6.92 J | 6.92 J | 4.13 J | n/a | 235.9 ± 0.0 (235.9) | yes |
+| ga | 8 | 85.5 ms | 10.7 ms | 243.7 W | 98% | 20.8 J | 2.6 J | 1.95 J | n/a | 234.8 ± 0.8 (233.8) | yes |
+| ga | 64 | 520 ms | 8.12 ms | 300.2 W | 100% | 156 J | 2.44 J | 1.93 J | n/a | 234.5 ± 0.3 (233.7) | yes |
+| ga | 512 | 4.64 s | 9.06 ms | 299.1 W | 98% | 1.39e+03 J | 2.71 J | 2.12 J | n/a | 234.5 ± 0.4 (233.6) | yes |
+| ga | 4096 | 42.9 s | 10.5 ms | 299.8 W | 100% | 1.29e+04 J | 3.14 J | 2.42 J | n/a | 234.5 ± 0.4 (233.5) | yes |
+
+Full-load reference (float32 matrix products, n = 16384): 120.91 TFLOP/s, 2.48 pJ per FLOP measured, 1.93 pJ above idle.
+
+Warnings:
+- none
+
+Wrote <repo>/bench/results/nvidia-rtx-pro-6000-blackwell-max-q-workstation-edition_cluster-a-node3_20261203-221128/results.json and summary.md

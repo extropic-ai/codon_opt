@@ -203,9 +203,11 @@ codon_opt/                # repository root — run scripts from here
     ising_model.py        # Ising model construction and sampling
     ising_main.py         # CLI entry point for Ising sampling
     potts_to_ising.md     # Reference: Potts-to-Ising compilation derivations + literature review
-  qodon/                  # Genetic-algorithm baseline (Fox et al.) + our JAX reimplementation
+  qodon/                  # Genetic-algorithm baseline (Fox et al.) + our JAX reimplementation (GPL-3.0)
+  bench/                  # GPU/CPU energy benchmark and its results (see bench/README.md)
   tests/                  # Codon-specific tests (pytest)
   paper/                  # LaTeX source + compiled PDF of the companion paper
+  LICENSE                 # Apache License 2.0 (everything except qodon/)
 ```
 
 > **Note on imports.** Modules use flat, top-level imports (`from problem import ...`,
@@ -411,6 +413,36 @@ print(SeqScorer(result.n_seq).score)
 > The original `qodon.py` also exposes optional D-Wave and IBM quantum backends. Those
 > require proprietary D-Wave libraries / Qiskit and external account access, and are not
 > installed by this repo's dependencies; see [`qodon/README.md`](qodon/README.md).
+
+---
+
+## GPU energy benchmark
+
+[`bench/`](bench/) holds the measurement scripts for the paper's GPU and CPU energy figures
+and the raw results of every run: `gpu_energy_benchmark.py` times the three optimisers on one
+GPU (or the CPU) and records the GPU's own energy counter and power readings, for a sweep of
+chain counts; `cpu/` holds a native C implementation of the Potts annealing run with a RAPL
+energy measurement and the exact optimum of the objective; `results/` holds the output
+directories of the runs on five GPUs (RTX 3090, A100, RTX PRO 6000 Blackwell, RTX 4080 laptop,
+B300) and one CPU, with notes on how they were made. Read [`bench/README.md`](bench/README.md)
+before running or changing anything there; it says which parts of the script define the
+experiment.
+
+```bash
+uv run python bench/gpu_energy_benchmark.py --quick   # 2-3 minute smoke test on one GPU
+uv run python bench/summarise_results.py              # tabulate the runs in bench/results/
+```
+
+---
+
+## License
+
+The code in this repository is released under the [Apache License 2.0](LICENSE), with one
+exception: [`qodon/`](qodon/), which contains the genetic algorithm of Fox et al. (2021) and
+our reimplementation of it in `qodon/fast_ga/`, is licensed under the
+[GNU General Public License v3.0](qodon/LICENSE) or later, as the code it derives from is.
+The two licences are compatible; a program that combines code from both (for example the GA
+benchmark in `bench/`) is subject to the terms of the GPL.
 
 ---
 
