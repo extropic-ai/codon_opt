@@ -2,8 +2,8 @@
 
 For every GPU run: the idle power, and for each optimiser the single-chain time and energy and
 the lowest energy per chain over the chain counts tried (whole device, and above idle). Writes
-`bench/results/all_runs.json`, which the paper's energy figure and tables are made from, and
-prints the table as Markdown.
+`bench/results/all_runs.json`, which the energy figure and tables of the revised paper are made
+from, and prints the table as Markdown.
 
     uv run python bench/summarise_results.py
 """

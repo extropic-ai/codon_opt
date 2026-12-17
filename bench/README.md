@@ -262,8 +262,9 @@ of the chain part of the objective, which the script also times; `cpu/exact_opti
 computes the exact minimum of the full objective for both weight settings.
 
 Two small scripts support the paper's text: `summarise_results.py` collects the per-chain
-energies of all GPU runs into `results/all_runs.json` (the paper's energy figure and the
-per-GPU tables of its supporting information are made from that file) and prints them as a
+energies of all GPU runs into `results/all_runs.json` (the energy figure and the
+per-GPU tables of the revised version of the paper are made from that file; `paper/` in this
+repository still holds the originally submitted version) and prints them as a
 Markdown table, and `ising_graph_stats.py` prints the size and degree distribution of the
 Ising graph. `ruff.toml` holds the formatting settings (line length 120) for the files in this
 directory.

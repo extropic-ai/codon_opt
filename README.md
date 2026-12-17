@@ -61,10 +61,11 @@ pip install pytest        # only needed to run the tests
 
 ### Notes
 
-- **JAX backend.** The dependencies install the CPU build of JAX, which is sufficient
-  to run everything here. For GPU acceleration, follow the
-  [JAX install guide](https://docs.jax.dev/en/latest/installation.html) to replace
-  `jax`/`jaxlib` with the CUDA wheel matching your system.
+- **JAX backend.** `uv sync` installs the CUDA build of JAX by default (the `gpu`
+  dependency group); on a machine without an NVIDIA GPU use `uv sync --no-default-groups`.
+  `requirements.txt` installs the CPU build, which is sufficient to run everything except
+  the GPU energy benchmark; for GPU acceleration with pip, follow the
+  [JAX install guide](https://docs.jax.dev/en/latest/installation.html).
 - **Headless plotting.** The scripts save PNG figures and also call `plt.show()`. On a
   machine without a display, set `MPLBACKEND=Agg` (or pass `--no_plot`) to avoid
   blocking, e.g. `MPLBACKEND=Agg uv run python -m potts.main ...`.
@@ -207,7 +208,7 @@ codon_opt/                # repository root — run scripts from here
   bench/                  # GPU/CPU energy benchmark and its results (see bench/README.md)
   tests/                  # Codon-specific tests (pytest)
   paper/                  # LaTeX source + compiled PDF of the companion paper
-  LICENSE                 # Apache License 2.0 (everything except qodon/)
+  LICENSE                 # Apache License 2.0 (the code outside qodon/)
 ```
 
 > **Note on imports.** Modules use flat, top-level imports (`from problem import ...`,
@@ -418,8 +419,9 @@ print(SeqScorer(result.n_seq).score)
 
 ## GPU energy benchmark
 
-[`bench/`](bench/) holds the measurement scripts for the paper's GPU and CPU energy figures
-and the raw results of every run: `gpu_energy_benchmark.py` times the three optimisers on one
+[`bench/`](bench/) holds the measurement scripts for the GPU and CPU energy figures of the
+revised version of the paper (`paper/` still holds the originally submitted version) and the
+raw results of every run: `gpu_energy_benchmark.py` times the three optimisers on one
 GPU (or the CPU) and records the GPU's own energy counter and power readings, for a sweep of
 chain counts; `cpu/` holds a native C implementation of the Potts annealing run with a RAPL
 energy measurement and the exact optimum of the objective; `results/` holds the output
@@ -443,6 +445,8 @@ our reimplementation of it in `qodon/fast_ga/`, is licensed under the
 [GNU General Public License v3.0](qodon/LICENSE) or later, as the code it derives from is.
 The two licences are compatible; a program that combines code from both (for example the GA
 benchmark in `bench/`) is subject to the terms of the GPL.
+These licences cover the code. They do not cover the manuscript and figures in `paper/` or
+the article `qodon/original_paper.pdf`.
 
 ---
 

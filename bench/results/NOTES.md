@@ -10,7 +10,9 @@ published copy (`cluster-a-node1` to `cluster-a-node3` are three nodes of one GP
 ## The four GPU runs of 2026-12-03
 
 These runs were made with an earlier version of `gpu_energy_benchmark.py` (commit `152652a` of
-the working repository, clean tree, default options) to test the benchmark on real GPUs:
+the working repository, clean tree, default options) to test the benchmark on real GPUs. That
+version differs from the one in this repository only in what it reports (the fields mentioned
+below), not in the code that is timed:
 
 | Directory | Where | How |
 |---|---|---|
@@ -30,11 +32,12 @@ Things to know when reading them:
   idle), so that run's energies are mean sampled power × time (`energy.gpu_source`). On the
   three cluster GPUs the counter agreed with the sampled power within 10% in every window.
 - **"Idle" is with a CUDA context open.** Before the benchmark started, `nvidia-smi` showed
-  18 W on the RTX 3090; with the benchmark process alive but not computing it drew 108 W.
+  between 18 and 28 W on the RTX 3090 (28 W in that run's `nvidia-smi.txt`); with the
+  benchmark process alive but not computing it drew 108 W.
   Later versions of the script record the draw before JAX starts as `idle_before_jax`; these
   four runs do not have that field.
 - **The matrix-product reference used TF32 arithmetic.** These runs predate the
-  `relative_rms_error_vs_float64` field. Measured separately on the same day, JAX's `float32`
+  `relative_rms_error_vs_float64` field. In a separate check on the same day, whose output is not among these files, JAX's `float32`
   product had a relative error of 2.9e-4 against a `float64` product on the RTX 3090, the A100
   and the laptop GPU (true single precision gives about 1e-7); the RTX PRO 6000 was not
   checked.
