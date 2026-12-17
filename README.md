@@ -3,16 +3,20 @@
 This repository is the companion code for the paper **"Energy-Efficient Codon
 Optimization on Thermodynamic Hardware"** (A. Jelinčič and R. C. Walker, Extropic).
 The manuscript is included in [`paper/`](paper/) (`paper/main.pdf` and
-`paper/supplement.pdf`); it is being released on arXiv and has been submitted to a
-journal.
+`paper/supplement.pdf`); it is available as [arXiv:2606.17327](https://arxiv.org/abs/2606.17327)
+and has been submitted to a journal.
 
 The paper formulates mRNA **codon optimization** as sampling from a probabilistic
 graphical model and maps it onto a **Thermodynamic Sampling Unit (TSU)** — a
 sub-threshold analog CMOS Ising machine that performs single-site Gibbs sampling at
 extremely high speed and low energy. It benchmarks three approaches on the SARS-CoV-2
-spike protein and finds they reach comparable solution quality, while energy estimates
-grounded in prototype hardware measurements indicate a TSU could solve the problem
-using ~5–9 orders of magnitude less energy than a GPU.
+spike protein and finds they reach comparable solution quality.
+
+The energy analysis has been redone since the first version of the manuscript. With the
+energy of programming the chip and reading it out counted, a TSU is estimated to need about
+6 µJ per optimization run, against about 1 mJ to several joules measured on GPUs, depending
+on the algorithm (see [`bench/`](bench/)). The manuscript in `paper/` is the first version
+and still states the earlier estimate.
 
 This code provides those three approaches so that readers can reproduce, inspect, and
 experiment with them:
@@ -452,5 +456,5 @@ the article `qodon/original_paper.pdf`.
 
 ## Citation
 
-If you use this code, please cite the companion paper (see [`paper/`](paper/); arXiv link
-forthcoming) and, for the GA baseline, Fox et al. (2021) above.
+If you use this code, please cite the companion paper (see [`paper/`](paper/);
+[arXiv:2606.17327](https://arxiv.org/abs/2606.17327)) and, for the GA baseline, Fox et al. (2021) above.
