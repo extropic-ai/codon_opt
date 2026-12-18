@@ -1,0 +1,212 @@
+[
+  {
+    "label": "nvidia-b300-sxm6-ac_cluster-b-node1_20261204-153033",
+    "gpu": "NVIDIA B300 SXM6 AC",
+    "power_limit_w": 1100.0,
+    "idle_w": 242.67350499750646,
+    "algorithms": {
+      "potts": {
+        "energy_source": "nvml_energy_counter",
+        "single_time_s": 0.000334960603652761,
+        "single_j": 0.08249573780570328,
+        "single_above_idle_j": 0.001269997996652641,
+        "best_chains": 32768,
+        "best_j_per_chain": 0.0006650525536293601,
+        "best_above_idle_j_per_chain": 0.0004651703453618161,
+        "best_time_per_chain_s": 8.130486663426787e-07,
+        "best_mean_power_w": 817.973857113564
+      },
+      "ising": {
+        "energy_source": "nvml_energy_counter",
+        "single_time_s": 0.4925052528269589,
+        "single_j": 120.99502439033694,
+        "single_above_idle_j": 0.19503442885667116,
+        "best_chains": 4096,
+        "best_j_per_chain": 0.9900183919429159,
+        "best_above_idle_j_per_chain": 0.5442592740284569,
+        "best_time_per_chain_s": 0.0018234070720382078,
+        "best_mean_power_w": 542.9497379519711
+      },
+      "ga": {
+        "energy_source": "nvml_energy_counter",
+        "single_time_s": 0.05023180880702864,
+        "single_j": 16.569413534083164,
+        "single_above_idle_j": 4.195388570751545,
+        "best_chains": 512,
+        "best_j_per_chain": 5.206955403710405,
+        "best_above_idle_j_per_chain": 3.403795646254648,
+        "best_time_per_chain_s": 0.007292693419913121,
+        "best_mean_power_w": 713.9962019372036
+      }
+    },
+    "matmul_j_per_flop": 1.5721336104905935e-12
+  },
+  {
+    "label": "nvidia-rtx-pro-6000-blackwell-max-q-workstation-edition_cluster-a-node3_20261203-221128",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "power_limit_w": 300.0,
+    "idle_w": 59.44793123434096,
+    "algorithms": {
+      "potts": {
+        "energy_source": "nvml_energy_counter",
+        "single_time_s": 0.0003068968511888712,
+        "single_j": 0.023017569433791126,
+        "single_above_idle_j": 0.004795074071202131,
+        "best_chains": 512,
+        "best_j_per_chain": 0.0008090281037223234,
+        "best_above_idle_j_per_chain": 0.0005753177352336858,
+        "best_time_per_chain_s": 3.9117530283502285e-06,
+        "best_mean_power_w": 206.81983189095374
+      },
+      "ising": {
+        "energy_source": "nvml_energy_counter",
+        "single_time_s": 0.41077101175502245,
+        "single_j": 34.68563265305925,
+        "single_above_idle_j": 9.123792392446715,
+        "best_chains": 512,
+        "best_j_per_chain": 0.7451788736979476,
+        "best_above_idle_j_per_chain": 0.5358286319902881,
+        "best_time_per_chain_s": 0.003469801218585644,
+        "best_mean_power_w": 214.7612577073497
+      },
+      "ga": {
+        "energy_source": "nvml_energy_counter",
+        "single_time_s": 0.044035462846155636,
+        "single_j": 6.924931868131958,
+        "single_above_idle_j": 4.133121486029138,
+        "best_chains": 64,
+        "best_j_per_chain": 2.4380476762819923,
+        "best_above_idle_j_per_chain": 1.9318354668463058,
+        "best_time_per_chain_s": 0.008122294806887509,
+        "best_mean_power_w": 300.1673460823642
+      }
+    },
+    "matmul_j_per_flop": 2.4794938078477793e-12
+  },
+  {
+    "label": "nvidia-a100-sxm4-80gb_cluster-a-node2_20261203-214925",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "power_limit_w": 400.0,
+    "idle_w": 68.48941829985786,
+    "algorithms": {
+      "potts": {
+        "energy_source": "nvml_energy_counter",
+        "single_time_s": 0.0006203988839466969,
+        "single_j": 0.05519944787517242,
+        "single_above_idle_j": 0.01276591568272443,
+        "best_chains": 4096,
+        "best_j_per_chain": 0.0008996098992047672,
+        "best_above_idle_j_per_chain": 0.0006437564465887964,
+        "best_time_per_chain_s": 3.7460401206958995e-06,
+        "best_mean_power_w": 240.14956333079724
+      },
+      "ising": {
+        "energy_source": "nvml_energy_counter",
+        "single_time_s": 0.5296763016254102,
+        "single_j": 50.20463157954969,
+        "single_above_idle_j": 13.926353734927153,
+        "best_chains": 4096,
+        "best_j_per_chain": 1.023484863282647,
+        "best_above_idle_j_per_chain": 0.7338131387887022,
+        "best_time_per_chain_s": 0.004192818497434321,
+        "best_mean_power_w": 244.10426158655332
+      },
+      "ga": {
+        "energy_source": "nvml_energy_counter",
+        "single_time_s": 0.06787398483414771,
+        "single_j": 9.41233559301344,
+        "single_above_idle_j": 4.688999422067311,
+        "best_chains": 512,
+        "best_j_per_chain": 4.95733658845226,
+        "best_above_idle_j_per_chain": 3.8642630440794696,
+        "best_time_per_chain_s": 0.015770652465410723,
+        "best_mean_power_w": 314.3393464110017
+      }
+    },
+    "matmul_j_per_flop": 3.1301534238219735e-12
+  },
+  {
+    "label": "nvidia-geforce-rtx-4080-laptop-gpu_laptop_20261203-212319",
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "power_limit_w": 150.0,
+    "idle_w": 24.329352444995372,
+    "algorithms": {
+      "potts": {
+        "energy_source": "sampled_power_x_time",
+        "single_time_s": 0.00035021774384521014,
+        "single_j": 0.01370641226292609,
+        "single_above_idle_j": 0.0052097210583646235,
+        "best_chains": 4096,
+        "best_j_per_chain": 0.0010023849201110811,
+        "best_above_idle_j_per_chain": 0.0008135637422632541,
+        "best_time_per_chain_s": 7.536000480381477e-06,
+        "best_mean_power_w": 133.01285247003327
+      },
+      "ising": {
+        "energy_source": "sampled_power_x_time",
+        "single_time_s": 0.36262306926785676,
+        "single_j": 15.373382464931183,
+        "single_above_idle_j": 6.20569027722874,
+        "best_chains": 512,
+        "best_j_per_chain": 0.6374313528095916,
+        "best_above_idle_j_per_chain": 0.5036109126023636,
+        "best_time_per_chain_s": 0.005312006232666033,
+        "best_mean_power_w": 119.9982313442566
+      },
+      "ga": {
+        "energy_source": "sampled_power_x_time",
+        "single_time_s": 0.04748662570379136,
+        "single_j": 4.45210868576628,
+        "single_above_idle_j": 3.1983889626325763,
+        "best_chains": 8,
+        "best_j_per_chain": 3.340834968596456,
+        "best_above_idle_j_per_chain": 2.778122015244216,
+        "best_time_per_chain_s": 0.02180622413478239,
+        "best_mean_power_w": 153.20556864622887
+      }
+    },
+    "matmul_j_per_flop": 5.050215100922551e-12
+  },
+  {
+    "label": "nvidia-geforce-rtx-3090_cluster-a-node1_20261203-212558",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "power_limit_w": 370.0,
+    "idle_w": 108.34560348318239,
+    "algorithms": {
+      "potts": {
+        "energy_source": "nvml_energy_counter",
+        "single_time_s": 0.0003570438422294457,
+        "single_j": 0.04221802310041548,
+        "single_above_idle_j": 0.0033280430563257597,
+        "best_chains": 512,
+        "best_j_per_chain": 0.0015808663535095354,
+        "best_above_idle_j_per_chain": 0.000941762313541194,
+        "best_time_per_chain_s": 5.7203325451987765e-06,
+        "best_mean_power_w": 276.3591698591715
+      },
+      "ising": {
+        "energy_source": "nvml_energy_counter",
+        "single_time_s": 0.37483202963550055,
+        "single_j": 61.04038888878293,
+        "single_above_idle_j": 17.05192035784341,
+        "best_chains": 4096,
+        "best_j_per_chain": 1.5891500651050592,
+        "best_above_idle_j_per_chain": 1.067628027386103,
+        "best_time_per_chain_s": 0.0043149024363629,
+        "best_mean_power_w": 368.2933944723393
+      },
+      "ga": {
+        "energy_source": "nvml_energy_counter",
+        "single_time_s": 0.04983172550987434,
+        "single_j": 13.941907960235776,
+        "single_above_idle_j": 7.867975562935466,
+        "best_chains": 64,
+        "best_j_per_chain": 7.555998046853347,
+        "best_above_idle_j_per_chain": 5.087317933006412,
+        "best_time_per_chain_s": 0.020484928459609364,
+        "best_mean_power_w": 368.8564527697372
+      }
+    },
+    "matmul_j_per_flop": 9.890223897354054e-12
+  }
+]

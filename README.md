@@ -3,16 +3,20 @@
 This repository is the companion code for the paper **"Energy-Efficient Codon
 Optimization on Thermodynamic Hardware"** (A. Jelinčič and R. C. Walker, Extropic).
 The manuscript is included in [`paper/`](paper/) (`paper/main.pdf` and
-`paper/supplement.pdf`); it is being released on arXiv and has been submitted to a
-journal.
+`paper/supplement.pdf`); it is available as [arXiv:2606.17327](https://arxiv.org/abs/2606.17327)
+and has been submitted to a journal.
 
 The paper formulates mRNA **codon optimization** as sampling from a probabilistic
 graphical model and maps it onto a **Thermodynamic Sampling Unit (TSU)** — a
 sub-threshold analog CMOS Ising machine that performs single-site Gibbs sampling at
 extremely high speed and low energy. It benchmarks three approaches on the SARS-CoV-2
-spike protein and finds they reach comparable solution quality, while energy estimates
-grounded in prototype hardware measurements indicate a TSU could solve the problem
-using ~5–9 orders of magnitude less energy than a GPU.
+spike protein and finds they reach comparable solution quality.
+
+The energy analysis has been redone since the first version of the manuscript. With the
+energy of programming the chip and reading it out counted, a TSU is estimated to need about
+6 µJ per optimization run, against about 1 mJ to several joules measured on GPUs, depending
+on the algorithm (see [`bench/`](bench/)). The manuscript in `paper/` is the first version
+and still states the earlier estimate.
 
 This code provides those three approaches so that readers can reproduce, inspect, and
 experiment with them:
@@ -61,10 +65,11 @@ pip install pytest        # only needed to run the tests
 
 ### Notes
 
-- **JAX backend.** The dependencies install the CPU build of JAX, which is sufficient
-  to run everything here. For GPU acceleration, follow the
-  [JAX install guide](https://docs.jax.dev/en/latest/installation.html) to replace
-  `jax`/`jaxlib` with the CUDA wheel matching your system.
+- **JAX backend.** `uv sync` installs the CUDA build of JAX by default (the `gpu`
+  dependency group); on a machine without an NVIDIA GPU use `uv sync --no-default-groups`.
+  `requirements.txt` installs the CPU build, which is sufficient to run everything except
+  the GPU energy benchmark; for GPU acceleration with pip, follow the
+  [JAX install guide](https://docs.jax.dev/en/latest/installation.html).
 - **Headless plotting.** The scripts save PNG figures and also call `plt.show()`. On a
   machine without a display, set `MPLBACKEND=Agg` (or pass `--no_plot`) to avoid
   blocking, e.g. `MPLBACKEND=Agg uv run python -m potts.main ...`.
@@ -203,9 +208,11 @@ codon_opt/                # repository root — run scripts from here
     ising_model.py        # Ising model construction and sampling
     ising_main.py         # CLI entry point for Ising sampling
     potts_to_ising.md     # Reference: Potts-to-Ising compilation derivations + literature review
-  qodon/                  # Genetic-algorithm baseline (Fox et al.) + our JAX reimplementation
+  qodon/                  # Genetic-algorithm baseline (Fox et al.) + our JAX reimplementation (GPL-3.0)
+  bench/                  # GPU/CPU energy benchmark and its results (see bench/README.md)
   tests/                  # Codon-specific tests (pytest)
   paper/                  # LaTeX source + compiled PDF of the companion paper
+  LICENSE                 # Apache License 2.0 (the code outside qodon/)
 ```
 
 > **Note on imports.** Modules use flat, top-level imports (`from problem import ...`,
@@ -414,7 +421,40 @@ print(SeqScorer(result.n_seq).score)
 
 ---
 
+## GPU energy benchmark
+
+[`bench/`](bench/) holds the measurement scripts for the GPU and CPU energy figures of the
+revised version of the paper (`paper/` still holds the originally submitted version) and the
+raw results of every run: `gpu_energy_benchmark.py` times the three optimisers on one
+GPU (or the CPU) and records the GPU's own energy counter and power readings, for a sweep of
+chain counts; `cpu/` holds a native C implementation of the Potts annealing run with a RAPL
+energy measurement and the exact optimum of the objective; `results/` holds the output
+directories of the runs on five GPUs (RTX 3090, A100, RTX PRO 6000 Blackwell, RTX 4080 laptop,
+B300) and one CPU, with notes on how they were made. Read [`bench/README.md`](bench/README.md)
+before running or changing anything there; it says which parts of the script define the
+experiment.
+
+```bash
+uv run python bench/gpu_energy_benchmark.py --quick   # 2-3 minute smoke test on one GPU
+uv run python bench/summarise_results.py              # tabulate the runs in bench/results/
+```
+
+---
+
+## License
+
+The code in this repository is released under the [Apache License 2.0](LICENSE), with one
+exception: [`qodon/`](qodon/), which contains the genetic algorithm of Fox et al. (2021) and
+our reimplementation of it in `qodon/fast_ga/`, is licensed under the
+[GNU General Public License v3.0](qodon/LICENSE) or later, as the code it derives from is.
+The two licences are compatible; a program that combines code from both (for example the GA
+benchmark in `bench/`) is subject to the terms of the GPL.
+These licences cover the code. They do not cover the manuscript and figures in `paper/` or
+the article `qodon/original_paper.pdf`.
+
+---
+
 ## Citation
 
-If you use this code, please cite the companion paper (see [`paper/`](paper/); arXiv link
-forthcoming) and, for the GA baseline, Fox et al. (2021) above.
+If you use this code, please cite the companion paper (see [`paper/`](paper/);
+[arXiv:2606.17327](https://arxiv.org/abs/2606.17327)) and, for the GA baseline, Fox et al. (2021) above.

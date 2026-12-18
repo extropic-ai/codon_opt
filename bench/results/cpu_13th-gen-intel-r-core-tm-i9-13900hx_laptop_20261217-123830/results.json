@@ -1,0 +1,300 @@
+{
+  "schema": "codon_opt.cpu_baseline/1",
+  "label": "cpu_13th-gen-intel-r-core-tm-i9-13900hx_laptop_20261217-123830",
+  "started_utc": "2026-12-17T12:45:35+00:00",
+  "command": {
+    "argv": [
+      "bench/cpu/cpu_baseline.py"
+    ],
+    "cwd": "<repo>"
+  },
+  "code": {
+    "commit": "9701bc7664046d2142fbf64305281afcbb54b134",
+    "branch": "main",
+    "dirty": true,
+    "diff_file": null,
+    "untracked": [
+      "bench/cpu/cpu_baseline.py",
+      "bench/cpu/exact_optimum.py",
+      "bench/cpu/potts_cpu.c",
+      "bench/ising_graph_stats.py",
+      "bench/summarise_results.py"
+    ],
+    "script_snapshot": "potts_cpu_snapshot.c",
+    "untracked_files_omitted_from_publication": true,
+    "diff_file_omitted_from_publication": true
+  },
+  "machine": {
+    "hostname": "laptop",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "cpu_model": "13th Gen Intel(R) Core(TM) i9-13900HX",
+    "cpu_logical_cores": 32,
+    "cpu_cores_usable": 32
+  },
+  "build": {
+    "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "flags": [
+      "-O3",
+      "-march=native",
+      "-ffast-math",
+      "-fopenmp"
+    ]
+  },
+  "settings": {
+    "problem": {
+      "sequence": "SARS-CoV-2 spike protein (problem.SPIKE_PROTEIN_SEQ, L = 1273)",
+      "codon_freqs": "ecoli (python_codon_tables e_coli_316407)",
+      "target_gc": 0.5,
+      "weight_usage": 0.1,
+      "weight_gc": 1.0,
+      "weight_repeat": 0.1
+    },
+    "potts": {
+      "n_anneal_steps": 10,
+      "sweeps_per_step": 1,
+      "beta_min": 0.3,
+      "beta_max": 100.0,
+      "gc_coeff_adapt_mult": 1.0
+    },
+    "n_positions": 1273,
+    "n_states": 6,
+    "betas": [
+      0.29999999999999993,
+      0.5720593855676906,
+      1.0908398020536128,
+      2.080083823051904,
+      3.9664382458145506,
+      7.563460752642869,
+      14.422495703074084,
+      27.50174676751073,
+      52.4421078595347,
+      100.0
+    ],
+    "args": {
+      "min_seconds": 20.0,
+      "repeats": 3,
+      "settle_seconds": 5.0,
+      "idle_seconds": 10.0,
+      "threads": null,
+      "chains": 512,
+      "seed": 0,
+      "compiler": "cc",
+      "allow_no_power": false,
+      "output_dir": null
+    }
+  },
+  "rapl_available": true,
+  "rapl_reason": null,
+  "rapl_domains": [
+    "package-0"
+  ],
+  "validation": {
+    "potts": {
+      "n_chains_scored": 512,
+      "mean": 234.55126953125,
+      "std": 0.2436872124671936,
+      "best": 234.03738403320312,
+      "all_finite": true,
+      "paper": {
+        "mean": 234.6,
+        "std": 0.2,
+        "best": 234.0,
+        "tolerance": 1.0,
+        "allowed_deviation_of_mean": 1.0265165042944955
+      },
+      "matches_paper": true
+    },
+    "dp_score": 233.4810791015625
+  },
+  "measurements": [
+    {
+      "what": "potts",
+      "threads": 1,
+      "windows": [
+        {
+          "runs": 124457,
+          "elapsed_s": 20.000005326,
+          "cpu_energy_j": 1118.100287,
+          "idle_power_w": 17.08405309028683,
+          "time_per_run_s": 0.00016069811522051794,
+          "runs_per_s": 6222.848342855486,
+          "mean_power_w": 55.904999462498644,
+          "energy_per_run_j": 0.008983828045027599,
+          "energy_per_run_above_idle_j": 0.006238452913091241
+        },
+        {
+          "runs": 124680,
+          "elapsed_s": 20.000058634,
+          "cpu_energy_j": 1122.226009,
+          "idle_power_w": 17.732452533786148,
+          "time_per_run_s": 0.00016041112154315044,
+          "runs_per_s": 6233.981723835781,
+          "mean_power_w": 56.11113594898274,
+          "energy_per_run_j": 0.009000850248636508,
+          "energy_per_run_above_idle_j": 0.006156367649981192
+        },
+        {
+          "runs": 123981,
+          "elapsed_s": 20.00001504,
+          "cpu_energy_j": 1186.986158,
+          "idle_power_w": 16.788806530563843,
+          "time_per_run_s": 0.00016131516151668402,
+          "runs_per_s": 6199.045338317906,
+          "mean_power_w": 59.34926326935401,
+          "energy_per_run_j": 0.009573935990192045,
+          "energy_per_run_above_idle_j": 0.00686564695304178
+        }
+      ],
+      "median": {
+        "time_per_run_s": 0.00016069811522051794,
+        "runs_per_s": 6222.848342855486,
+        "mean_power_w": 56.11113594898274,
+        "idle_power_w": 17.08405309028683,
+        "energy_per_run_j": 0.009000850248636508,
+        "energy_per_run_above_idle_j": 0.006238452913091241
+      }
+    },
+    {
+      "what": "potts",
+      "threads": 32,
+      "windows": [
+        {
+          "runs": 1609670,
+          "elapsed_s": 20.000415193,
+          "cpu_energy_j": 2868.435894,
+          "idle_power_w": 19.48993994800635,
+          "time_per_run_s": 0.00039760527696732867,
+          "runs_per_s": 80481.82922539393,
+          "mean_power_w": 143.4188173755479,
+          "energy_per_run_j": 0.0017820024564041078,
+          "energy_per_run_above_idle_j": 0.0015398367385571182
+        },
+        {
+          "runs": 1568628,
+          "elapsed_s": 20.000537064,
+          "cpu_energy_j": 2691.316841,
+          "idle_power_w": 17.558704344866992,
+          "time_per_run_s": 0.0004080108133018153,
+          "runs_per_s": 78429.29392248444,
+          "mean_power_w": 134.56222862356233,
+          "energy_per_run_j": 0.0017157138856376398,
+          "energy_per_run_above_idle_j": 0.0014918344718790368
+        },
+        {
+          "runs": 1551080,
+          "elapsed_s": 20.000577673,
+          "cpu_energy_j": 2615.550067,
+          "idle_power_w": 15.421291326893025,
+          "time_per_run_s": 0.0004126276436650592,
+          "runs_per_s": 77551.76002210664,
+          "mean_power_w": 130.77372612746535,
+          "energy_per_run_j": 0.0016862767020398692,
+          "energy_per_run_above_idle_j": 0.0014874251050871104
+        }
+      ],
+      "median": {
+        "time_per_run_s": 0.0004080108133018153,
+        "runs_per_s": 78429.29392248444,
+        "mean_power_w": 134.56222862356233,
+        "idle_power_w": 17.558704344866992,
+        "energy_per_run_j": 0.0017157138856376398,
+        "energy_per_run_above_idle_j": 0.0014918344718790368
+      }
+    },
+    {
+      "what": "dp",
+      "threads": 1,
+      "windows": [
+        {
+          "runs": 764114,
+          "elapsed_s": 20.000010176,
+          "cpu_energy_j": 1014.496976,
+          "idle_power_w": 15.702077941574172,
+          "time_per_run_s": 2.6174118228431884e-05,
+          "runs_per_s": 38205.68056094973,
+          "mean_power_w": 50.72482299121006,
+          "energy_per_run_j": 0.001327677514088212,
+          "energy_per_run_above_idle_j": 0.0009166894696133973
+        },
+        {
+          "runs": 773360,
+          "elapsed_s": 20.000008905,
+          "cpu_energy_j": 1052.36901,
+          "idle_power_w": 16.36854648876103,
+          "time_per_run_s": 2.586118871547533e-05,
+          "runs_per_s": 38667.98278308066,
+          "mean_power_w": 52.618427071645336,
+          "energy_per_run_j": 0.001360775072411296,
+          "energy_per_run_above_idle_j": 0.0009374650026674159
+        },
+        {
+          "runs": 774598,
+          "elapsed_s": 20.000005922,
+          "cpu_energy_j": 1115.955273,
+          "idle_power_w": 15.619084026370993,
+          "time_per_run_s": 2.581985226143109e-05,
+          "runs_per_s": 38729.888532080004,
+          "mean_power_w": 55.79774712828708,
+          "energy_per_run_j": 0.0014406895873730632,
+          "energy_per_run_above_idle_j": 0.001037407145353286
+        }
+      ],
+      "median": {
+        "time_per_run_s": 2.586118871547533e-05,
+        "runs_per_s": 38667.98278308066,
+        "mean_power_w": 52.618427071645336,
+        "idle_power_w": 15.702077941574172,
+        "energy_per_run_j": 0.001360775072411296,
+        "energy_per_run_above_idle_j": 0.0009374650026674159
+      }
+    },
+    {
+      "what": "dp",
+      "threads": 32,
+      "windows": [
+        {
+          "runs": 10082293,
+          "elapsed_s": 20.000181716,
+          "cpu_energy_j": 2829.805133,
+          "idle_power_w": 17.093730781270622,
+          "time_per_run_s": 6.347820033716536e-05,
+          "runs_per_s": 504110.0697567282,
+          "mean_power_w": 141.48897110950628,
+          "energy_per_run_j": 0.0002806707891746451,
+          "energy_per_run_above_idle_j": 0.0002467620620795492
+        },
+        {
+          "runs": 9745053,
+          "elapsed_s": 20.000229991,
+          "cpu_energy_j": 2668.958926,
+          "idle_power_w": 17.760695740977873,
+          "time_per_run_s": 6.56751030201683e-05,
+          "runs_per_s": 487247.046878222,
+          "mean_power_w": 133.446411726316,
+          "energy_per_run_j": 0.0002738783386811749,
+          "energy_per_run_above_idle_j": 0.00023742722860309413
+        },
+        {
+          "runs": 9645650,
+          "elapsed_s": 20.000178346,
+          "cpu_energy_j": 2591.475178,
+          "idle_power_w": 15.685925848689608,
+          "time_per_run_s": 6.635174478360712e-05,
+          "runs_per_s": 482278.1993806127,
+          "mean_power_w": 129.57260346222316,
+          "energy_per_run_j": 0.00026866775987102997,
+          "energy_per_run_above_idle_j": 0.00023614311772706623
+        }
+      ],
+      "median": {
+        "time_per_run_s": 6.56751030201683e-05,
+        "runs_per_s": 487247.046878222,
+        "mean_power_w": 133.446411726316,
+        "idle_power_w": 17.093730781270622,
+        "energy_per_run_j": 0.0002738783386811749,
+        "energy_per_run_above_idle_j": 0.00023742722860309413
+      }
+    }
+  ],
+  "published_copy_note": "Host names, user names, home-directory paths, GPU UUIDs, job identifiers and a list of unrelated untracked files were removed or replaced before publication; measurements are unchanged."
+}

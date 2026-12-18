@@ -18,3 +18,5 @@ potts_ablation/analysis_summary.csv
 # Keep directory structure
 !potts_ablation/results/.gitkeep
 !potts_ablation/configs/.gitkeep
+# GPU benchmark smoke-test output (bench/gpu_energy_benchmark.py --quick)
+bench/results/_quick/

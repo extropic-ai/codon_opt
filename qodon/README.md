@@ -1,5 +1,9 @@
 # quantum_codon_opt
 
+> **Licence.** The code in this directory, including the JAX reimplementation in `fast_ga/`, is
+> licensed under the GNU General Public License v3.0 or later; the full text is in
+> [`LICENSE`](LICENSE) next to this file. The notice below is the original one of Fox et al.
+
     mRNA Codon Optimization with Quantum Computers 
     Copyright (C) 2021  Dillion M. Fox, Ross C. Walker
 
