@@ -18,12 +18,13 @@ so the parts that deal with those may still need small fixes.
 
 The paper compares the energy that a thermodynamic sampling chip would need for a
 codon-optimisation problem with the energy a GPU needs. A GPU figure made from wall-clock time
-of one single-chain run multiplied by the card's TDP is an upper bound, not a measurement, and
+of one single-chain run multiplied by the card's TDP, as in the first version of the paper, is
+an upper bound, not a measurement, and
 a single chain uses a tiny fraction of the GPU, so its time is mostly launch overhead. The
 benchmark replaces it with three kinds of numbers:
 
-1. **Time per single-chain run**, as in the paper's energy table, so that different GPUs can be
-   compared like for like.
+1. **Time per single-chain run**, as in the energy table of the first version of the paper, so
+   that different GPUs can be compared like for like.
 2. **Measured energy** in place of time x TDP: the GPU's own energy counter and power readings
    during the runs, both in total and above the idle draw.
 3. **Energy per chain when many chains run at once.** A GPU is at its best when it is full.
@@ -166,8 +167,8 @@ measurement keeps its meaning.
 - Energy taken over a window of many back-to-back runs, on the device JAX computes on, with
   nothing else using that device. Power readings are too slow to resolve a single
   millisecond run.
-- A single-chain row for every optimiser, because the paper's table is per single chain, and
-  chain counts that grow until the energy per chain levels off or the GPU runs out of memory
+- A single-chain row for every optimiser, because the table of the paper's first version is
+  per single chain, and chain counts that grow until the energy per chain levels off or the GPU runs out of memory
   or time.
 - The GPU as it normally runs: the whole device (NVML's power covers the whole GPU, so a MIG
   slice or a shared GPU cannot be attributed), with its default power limit and without locked
@@ -261,11 +262,13 @@ all threads, with an idle reading before each window. Results go to
 of the chain part of the objective, which the script also times; `cpu/exact_optimum.py`
 computes the exact minimum of the full objective for both weight settings.
 
-Two small scripts support the paper's text: `summarise_results.py` collects the per-chain
-energies of all GPU runs into `results/all_runs.json` (the energy figure and the
-per-GPU tables of the revised version of the paper are made from that file; `paper/` in this
-repository still holds the originally submitted version) and prints them as a
-Markdown table, and `ising_graph_stats.py` prints the size and degree distribution of the
-Ising graph. `ruff.toml` holds the formatting settings (line length 120) for the files in this
+Three small scripts support the paper's text: `summarise_results.py` collects the per-chain
+energies of all GPU runs into `results/all_runs.json` and prints them as a Markdown table
+(the energy figure and the per-GPU tables of the revised version of the paper are made from
+that file by `paper/plos/figures/make_energy_figure.py` and `paper/plos/make_tables.py`),
+`ising_graph_stats.py` prints the size and degree distribution of the Ising graph, and
+`random_sequence_loss.py` prints the loss of random codon sequences, which the paper gives
+as a scale for its quality table. `ruff.toml` holds the formatting settings (line length 120)
+for the files in this
 directory.
 

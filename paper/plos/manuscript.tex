@@ -1,0 +1,699 @@
+% Template for PLoS
+% Version 3.8 Apr 2026
+%
+% % % % % % % % % % % % % % % % % % % % % %
+%
+% -- IMPORTANT NOTE
+%
+% This template contains comments intended
+% to minimize problems and delays during our production
+% process. Please follow the template instructions
+% whenever possible.
+%
+% % % % % % % % % % % % % % % % % % % % % % %
+%
+% Once your paper is accepted for publication,
+% PLEASE REMOVE ALL TRACKED CHANGES in this file
+% and leave only the final text of your manuscript.
+% PLOS recommends the use of latexdiff to track changes during review, as this will help to maintain a clean tex file.
+% Visit https://www.ctan.org/pkg/latexdiff?lang=en for info.
+%
+%
+% IMPORTANT
+% Below are a few tips to help format manuscript according to our specifications. For more tips to help reduce the possibility of formatting errors during conversion, please see our LaTeX guidelines at http://journals.plos.org/plosone/s/latex
+%
+% There are no restrictions on package use within the LaTeX files except that no packages listed in the template may be deleted.
+%
+% Please do not include colors or graphics in the text.
+%
+% The manuscript LaTeX source should be contained within a single file (do not use \input, \externaldocument, or similar commands).
+%
+% % % % % % % % % % % % % % % % % % % % % % %
+%
+% -- FIGURES AND TABLES
+%
+% Please include tables/figure captions directly after the paragraph where they are first cited in the text.
+%
+% DO NOT INCLUDE GRAPHICS IN YOUR MANUSCRIPT
+% - Figures should be uploaded separately from your manuscript file.
+% - Figures generated using LaTeX should be extracted and removed from the PDF before submission.
+% - Figures containing multiple panels/subfigures must be combined into one image file before submission.
+% For figure citations, please use "Fig" instead of "Figure".
+% See http://journals.plos.org/plosone/s/figures for PLOS figure guidelines.
+%
+% Tables should be cell-based and may not contain:
+% - spacing/line breaks within cells to alter layout or alignment
+% - do not nest tabular environments (no tabular environments within tabular environments)
+% - no graphics or colored text (cell background color/shading OK)
+% See http://journals.plos.org/plosone/s/tables for table guidelines.
+%
+% For tables that exceed the width of the text column, use the adjustwidth environment as illustrated in the example table in text below.
+%
+% % % % % % % % % % % % % % % % % % % % % % % %
+%
+% -- EQUATIONS, MATH SYMBOLS, OTHER SPECIAL FORMATTING
+%
+% - For bold symbols, use the \boldsymbol command and not \mathbf.
+% - For inline equations, please be sure to include all portions of an equation in the math environment.  For example, x$^2$ is incorrect; this should be formatted as $x^2$ (or $\mathrm{x}^2$ if the romanized font is desired).
+% - Do not include text that is not math in the math environment. For example, CO2 should be written as CO\textsubscript{2} instead of CO$_2$.
+% - Avoid capturing simple text as equations, for example $<$.
+% - For inline equations, please do not include punctuation (commas, etc) within the math environment unless this is part of the equation.
+% - When adding superscript or subscripts outside of brackets/braces, please group using {}.  For example, change "[U(D,E,\gamma)]^2" to "{[U(D,E,\gamma)]}^2".
+% - Do not use \cal for caligraphic font.  Instead, use \mathcal{}.
+% - Avoid splitting for fragmenting a single equation into multiple objects/environments, for example $f(x)$ = $g(x)$ + $h(x)$.
+% - Use math environment for all equations, do not mimic using text.
+% - Avoid using single letters in math mode where possible.
+% - Always use matching parentheses and delimiters, avoid mixing math and text brackets.
+% - Insert spaces around inline equations to ensure proper display after conversion.
+% - Do not use forced numbers for display equation labeling or suppress numbering with \nonumber.
+%
+% % % % % % % % % % % % % % % % % % % % % % % %
+%
+% Please contact customercare@plos.org with any questions.
+%
+% % % % % % % % % % % % % % % % % % % % % % % %
+
+\documentclass[10pt,letterpaper]{article}
+\usepackage[top=0.85in,left=2.75in,footskip=0.75in]{geometry}
+
+% amsmath and amssymb packages, useful for mathematical formulas and symbols
+\usepackage{amsmath,amssymb}
+
+% Use adjustwidth environment to exceed column width (see example table in text)
+\usepackage{changepage}
+
+% textcomp package and marvosym package for additional characters
+\usepackage{textcomp,marvosym}
+
+% cite package, to clean up citations in the main text. Do not remove.
+\usepackage{cite}
+
+% Use nameref to cite supporting information files (see Supporting Information section for more info)
+\usepackage{nameref,hyperref}
+
+% line numbers
+\usepackage[right]{lineno}
+
+% ligatures disabled
+\usepackage[nopatch=eqnum]{microtype}
+\DisableLigatures[f]{encoding = *, family = * }
+
+% color can be used to apply background shading to table cells only
+\usepackage[table]{xcolor}
+
+% array package and thick rules for tables
+\usepackage{array}
+
+% create "+" rule type for thick vertical lines
+\newcolumntype{+}{!{\vrule width 2pt}}
+
+% create \thickcline for thick horizontal lines of variable length
+\newlength\savedwidth
+\newcommand\thickcline[1]{%
+  \noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
+  \cline{#1}%
+  \noalign{\vskip\arrayrulewidth}%
+  \noalign{\global\arrayrulewidth\savedwidth}%
+}
+
+% \thickhline command for thick horizontal lines that span the table
+\newcommand\thickhline{\noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
+\hline
+\noalign{\global\arrayrulewidth\savedwidth}}
+
+
+% Remove comment for double spacing
+\usepackage{setspace}
+\doublespacing
+
+% Text layout
+\raggedright
+\setlength{\parindent}{0.5cm}
+\textwidth 5.25in
+\textheight 8.75in
+
+% Bold the 'Figure #' in the caption and separate it from the title/caption with a period
+% Captions will be left justified
+\usepackage[aboveskip=1pt,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=off]{caption}
+\renewcommand{\figurename}{Fig}
+
+% Please use the included `plos2025.bst` as your BibTeX style
+\bibliographystyle{plos2025}
+
+% Remove brackets from numbering in List of References
+\makeatletter
+\renewcommand{\@biblabel}[1]{\quad#1.}
+\makeatother
+
+
+
+% Header and Footer with logo
+\usepackage{lastpage,fancyhdr,graphicx}
+\usepackage{epstopdf}
+%\pagestyle{myheadings}
+\pagestyle{fancy}
+\fancyhf{}
+%\setlength{\headheight}{27.023pt}
+%\lhead{\includegraphics[width=2.0in]{PLOS-submission.eps}}
+\rfoot{\thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{\hrule height 2pt \vspace{2mm}}
+\fancyheadoffset[L]{2.25in}
+\fancyfootoffset[L]{2.25in}
+\lfoot{\today}
+
+%% Include all user-defined macros below
+
+% Packages used by the manuscript's tables
+\usepackage{booktabs}
+\usepackage{multirow}
+
+% Links stay clickable but are not drawn with colored boxes around them
+\hypersetup{hidelinks}
+
+%% END MACROS SECTION
+
+
+\begin{document}
+\vspace*{0.2in}
+
+% Title must be 250 characters or less.
+\begin{flushleft}
+{\Large
+\textbf{Energy-efficient codon optimization on thermodynamic hardware}
+}
+\newline
+% Insert author names, affiliations and corresponding author email (do not include titles, positions, or degrees).
+\\
+Andraž Jelinčič\textsuperscript{1,2},
+Ross C.\ Walker\textsuperscript{1*}
+\\
+\bigskip
+\textbf{1} Extropic Corp., Boston, MA, United States of America
+\\
+\textbf{2} Department of Mathematical Sciences, University of Bath, Bath, United Kingdom
+\\
+\bigskip
+
+% Use the asterisk to denote corresponding authorship and provide email address in note below.
+* rwalker@extropic.ai
+
+\end{flushleft}
+% Please keep the abstract below 300 words
+\section*{Abstract}
+Thermodynamic computing uses the thermal fluctuations of electronic circuits as a source of randomness instead of suppressing them, which promises large energy savings for computations based on random sampling.
+As a proof of concept for pharmaceutical research, we take mRNA codon optimization from its formulation through hardware mapping to an energy estimate.
+Codon optimization chooses, among the many nucleotide sequences that encode a protein, one that a host organism expresses well.
+We formulate it as a Potts model and compile it, by domain-wall encoding, to a sparse Ising model that a thermodynamic sampling unit (TSU), an array of probabilistic bits built in standard CMOS, can sample directly.
+Run in software on the SARS-CoV-2 spike protein, annealed Potts sampling and a tuned genetic algorithm come within 1\% of the exact minimum, and annealed Ising sampling within about 4\%.
+Using published circuit-level energy figures for an existing TSU design, and including the programming and readout of the chip, we estimate that the Ising sampler needs about 6~\textmu J per optimization run on a chip built from the same cells with wiring matched to the problem.
+Measured on five GPUs performing many runs in parallel, the same sampler needs about 1~J per run and the genetic algorithm 2 to 8~J, five to six orders of magnitude more; the cheapest conventional sampler we found, Potts sampling on a GPU or a CPU, needs 0.7 to 1.7~mJ, two orders of magnitude more.
+No figure includes the host computer, which for the chip does part of the work.
+All code and measurements are openly available.
+
+
+\clearpage
+\newgeometry{top=0.85in,left=1in,right=1in,footskip=0.75in}
+\linenumbers
+
+\section*{Introduction}
+
+The electricity used by computing is growing quickly~\cite{iea2024}.
+Much of this computing is probabilistic at heart, because it draws random samples or searches at random for good solutions, yet it runs on hardware built for deterministic arithmetic.
+
+Thermodynamic computing is an alternative designed for such workloads~\cite{hylton2019thermo, hylton2020thermo}.
+Conventional processors spend energy suppressing the thermal noise of their circuits in order to compute deterministically, and when they run a probabilistic algorithm, the software has to put randomness back in with a pseudo-random number generator.
+Thermodynamic hardware uses the noise directly~\cite{jelincic2025dtm}.
+Its model is nature, where large collections of interacting particles, jostled by thermal fluctuations, settle into arrangements of low energy.
+
+The device considered here is the thermodynamic sampling unit (TSU): a programmable chip, fabricated in standard CMOS and operating at room temperature, that contains an array of probabilistic bits, or p-bits (Fig~\ref{fig:thermo-overview}).
+A p-bit is a circuit whose output is a random bit with a programmable bias toward one of its two values~\cite{jelincic2025dtm}.
+Each p-bit is connected to a few nearby p-bits through programmable couplings, which shift its bias according to the current values of those neighbors.
+Together, the biases and couplings determine how probable every pattern of bits is, and the array, updating its p-bits over and over, moves at random among the patterns and spends most of its time in the probable ones.
+In technical terms, it performs Gibbs sampling of an Ising model.
+
+\begin{figure}[!h]
+\caption{\textbf{Thermodynamic computing overview.}
+\textbf{(a)}~A system containing two of Extropic's earlier prototype chips, which are used to test probabilistic circuits. It is not the reference design whose energy figures are used in this paper.
+\textbf{(b)}~Schematic of a thermodynamic sampling unit (TSU). The chip contains a grid of coupled probabilistic bits (p-bits); the two colors mark two groups of p-bits that are updated in turn. The host writes the biases and couplings (the ``weights'' of the drawing) to the chip, the chip samples, and the host reads back the state.
+\textbf{(c)}~Optimization as a random walk on a landscape. The horizontal axis stands for the possible solutions and the vertical axis for the quantity to be minimized, which physics calls the energy and this paper the loss. Random fluctuations let the system leave a shallow valley (a local minimum) and reach the deepest one (the best solution). This figure is published under a CC BY license, with permission from Extropic Corp., original copyright 2025.}
+\label{fig:thermo-overview}
+\end{figure}
+
+A TSU works together with a host computer in a flash-sample-read cycle: the host writes the biases and couplings to the chip (the ``flash'', which we also call programming the chip), the chip performs many updates quickly and with little electrical energy, and the host reads back the resulting state.
+Circuit-level estimates of the energy of each of these operations have recently been published for a TSU with about $250{,}000$ p-bits that has been sent to fabrication, Extropic's Z1~\cite{amico2026thermalizing, extropic2026z1}.
+We build our estimates on these figures and call this chip the reference design.
+
+Pharmaceutical research is a natural place to look for applications: conformational search, binding affinity estimation, molecular design and sequence optimization all come down to finding the best among a vast number of candidates or to drawing samples from a probability distribution.
+To our knowledge, however, no prior work has mapped a discrete optimization problem from drug development to thermodynamic hardware and estimated what it would cost to run there.
+
+We do this for mRNA codon optimization.
+In all living organisms, proteins are synthesized by ribosomes that read messenger RNA (mRNA) in triplets of nucleotides called \emph{codons}, each coding for one amino acid.
+Because the genetic code is degenerate, with 61 codons encoding only 20 amino acids, most amino acids can be specified by two to six \emph{synonymous} codons, and a protein can be encoded by an enormous number of different mRNA sequences.
+These sequences are not functionally equivalent: organisms use synonymous codons at different frequencies (\emph{codon bias}), and the choice and order of codons affect translation speed, mRNA stability and ultimately how much protein is produced~\cite{gustafsson2004codon, quax2015codon, brule2017synonymous}.
+Choosing the codons of a recombinant protein to suit its host organism, a process called \emph{codon optimization}, can therefore improve expression considerably~\cite{gustafsson2004codon, quax2015codon}.
+It is a routine step in pharmaceutical and biotechnology pipelines, for example for mRNA therapeutics such as COVID-19 vaccines~\cite{polack2020mrna} and for recombinant protein therapies~\cite{fox2021mrna}.
+
+In this paper we take the codon optimization of one protein, the SARS-CoV-2 spike protein, through every step that running it on a TSU would involve.
+We formulate it as a minimization problem, encode it in the biases and couplings of p-bits, and check in simulation that the resulting sampler finds good sequences.
+We then work out what chip it would need and estimate the electrical energy of one optimization run on that chip, including the energy of programming it and reading it out.
+For comparison, we measure the energy of the same algorithm and of two conventional alternatives on GPUs and a CPU.
+The TSU is estimated to need about 6~\textmu J per run, against about 1~J for the same algorithm on a GPU and about 1~mJ for the cheapest conventional sampling algorithm we found.
+
+The chip whose energy we estimate is not an existing product.
+It uses the cells of the reference design, each a p-bit with its coupling circuits and memory, with local wiring laid out for this problem, which is a change of layout and not of technology.
+We intend the study as a proof of concept: a worked example with its costs counted, meant to help researchers judge whether their own problems deserve such hardware.
+All code and measurements are available at \url{https://github.com/extropic-ai/codon_opt}; the samplers are built on the THRML library~\cite{jelincic2025dtm}.
+
+\section*{Results}
+
+\subsection*{Codon optimization as a minimization problem}\label{sec:results_setup}
+
+Several properties of an mRNA sequence are known to indicate how well it will be expressed in a given host organism~\cite{gustafsson2004codon, quax2015codon, brule2017synonymous}.
+Each such criterion can be written as a mathematical function that takes a codon sequence and returns a number, called the \emph{loss} of that sequence: the lower the loss, the better the sequence satisfies the criterion.
+These functions are usually not physical descriptions of what happens in a cell.
+They are human-made proxies, designed in the hope that a lower value does correspond to better expression, and their values have no physical units.
+To satisfy several criteria at once, one adds their loss functions, each multiplied by a weight that reflects its importance, and looks for the sequence whose total loss is lowest.
+
+We approach codon optimization in this way, in four steps.
+\begin{enumerate}
+\item We select three simple criteria: the sequence should use codons that are common in the host organism, the fraction of its nucleotides that are G or C (its GC content) should be close to a target value, and it should not contain long runs of the same nucleotide.
+Far more refined criteria are in use, for example ones based on how the mRNA folds~\cite{fox2021mrna, zhang2023lineardesign}.
+Our aim, however, is not to advance codon optimization itself, but to show on a simple and well-defined example how novel hardware could solve such problems efficiently.
+\item We express each criterion as a loss function, in the same way as Fox et al.~\cite{fox2021mrna}, who studied the problem on a quantum annealer.
+\item We add the three loss functions, multiplied by the weights of Fox et al., to obtain the total loss (see Methods).
+\item We use a computer algorithm to search for codon sequences whose total loss is as low as possible.
+\end{enumerate}
+The benchmark throughout is the SARS-CoV-2 spike protein, a sequence of $L = 1{,}273$ amino acids, with \emph{Escherichia coli} K-12 as the host organism, as in the study of Fox et al.
+It can be encoded by more than $10^{600}$ different codon sequences, far too many to try one by one.
+
+A useful picture of the search is a landscape (Fig~\ref{fig:thermo-overview}c).
+Each location is one codon sequence and its elevation is the loss of that sequence, so that the best sequence lies at the bottom of the deepest valley.
+Two of the three algorithms compared below explore this landscape by a random walk: they start from a random sequence and change its codons at random, again and again, in such a way that changes which lower the loss are more likely than changes which raise it.
+The walk therefore drifts downhill, while its randomness lets it climb out of shallow valleys on the way.
+The amount of randomness is set by a parameter called the temperature.
+Lowering the temperature in steps during the search, so that the walk first roams widely and then settles into a deep valley, is known as simulated annealing~\cite{kirkpatrick1983sa}; we call these steps annealing steps.
+
+These names come from physics.
+A physical system jostled by thermal fluctuations moves among its possible states in just this way, with its energy in the role of the loss, and settles into states of low energy as it cools.
+For this reason a loss function is often called an energy function, and the landscape an energy landscape.
+The same correspondence makes thermodynamic hardware suitable for the task: once the loss function has been programmed into the chip, the thermal fluctuations of its circuits supply the randomness of the walk.
+In the rest of this paper we keep the word \emph{loss} for the quantity being minimized, and reserve \emph{energy} for the electrical energy, in joules, that a computer consumes during the search.
+
+\subsection*{Three search algorithms}\label{sec:results_algorithms}
+
+We compare three algorithms.
+The first two are random walks of the kind just described, and differ in how they represent a codon sequence; the third is a genetic algorithm, a standard method for codon optimization.
+We ran all three in software on conventional hardware; for the second, the Ising sampler, this is a simulation of what a TSU would do.
+
+\paragraph{Potts sampler.}
+The natural variables of the problem are the codon choices themselves: one variable per amino acid position, with as many options as that amino acid has synonymous codons (Fig~\ref{fig:codons-to-ising}a).
+A model built from such multiple-choice variables is called a Potts model (Fig~\ref{fig:codons-to-ising}b).
+The sampler repeatedly lets each position redraw its codon at random, favoring codons that give a low loss together with the codons currently chosen at the two neighboring positions, the only ones it interacts with directly; this is called a Gibbs update.
+One update of every position is called a sweep.
+We run the Potts sampler for only ten sweeps, one at each of ten annealing steps.
+
+\begin{figure}[!h]
+\caption{\textbf{From codons to Ising spins.}
+\textbf{(a)}~The codon optimization problem: each amino acid of a protein can be encoded by several synonymous codons, one of which has to be chosen at every position.
+\textbf{(b)}~Potts model and domain-wall encoding. Top: each position is a variable with $K$ states, one for each of its codons, which interacts with its two neighbors; the two colors mark the two groups of positions that are updated in parallel. Bottom: a variable with $K$ states is represented by $K{-}1$ binary spins, one per p-bit, and the position of the boundary between the two blocks of equal spins, the domain wall, encodes the state.
+\textbf{(c)}~The resulting Ising model for five positions. Constraint edges within a position penalize invalid patterns, and interaction edges between adjacent positions carry the interactions between their codons. The four fill patterns mark the four groups of spins that are updated in parallel. The spike protein maps to 3,147 spins.}
+\label{fig:codons-to-ising}
+\end{figure}
+
+\paragraph{Ising sampler.}
+A p-bit has only two states, so p-bit hardware cannot hold a choice among up to six codons in a single element.
+For the TSU we therefore represent each position by several p-bits, one fewer than its number of codons.
+In a valid pattern, a block of p-bits in one state is followed by a block in the other, and the place where the first block ends, the ``domain wall'', tells which codon is chosen (domain-wall encoding, Fig~\ref{fig:codons-to-ising}b).
+A position with four codons, for example, has three p-bits: the patterns 000, 100, 110 and 111 stand for its four codons, and a pattern such as 010 stands for none.
+Couplings between the p-bits of one position make invalid patterns improbable, and couplings between the p-bits of adjacent positions carry the interactions between neighboring codons (Fig~\ref{fig:codons-to-ising}c).
+The result is a model of two-state variables, called spins, with pairwise couplings: an Ising model, which is what a TSU samples natively.
+
+The binary representation makes the search slower.
+One reason is that an update of a single p-bit can only move the domain wall by one place, that is, change a position to the next codon in a fixed order, whereas an update of the Potts sampler chooses among all codons of a position at once.
+We give the Ising sampler $2 \times 10^4$ sweeps ($2{,}000$ at each of the ten annealing steps), $2{,}000$ times as many as the Potts sampler, and its results are still slightly worse.
+
+\paragraph{Genetic algorithm.}
+A genetic algorithm (GA) keeps a population of candidate sequences and improves it over many generations by recombining and randomly mutating the best candidates.
+Fox et al.\ describe it as the most common approach to codon optimization~\cite{fox2021mrna}.
+We reimplemented their GA and tuned its parameters to serve as the conventional baseline.
+
+\paragraph{The role of the host computer.}
+One of the three criteria, GC content, depends on the sequence as a whole.
+Expressing it through couplings would require a coupling between every pair of positions, whereas a TSU provides couplings only between nearby p-bits.
+In both samplers we therefore handle it outside the couplings: after each annealing step the current sequence is read, its GC content is measured, and the biases are adjusted so that codons rich in G and C become more or less likely during the next step.
+On a TSU this work falls to the host computer.
+
+The host has to rewrite all biases and couplings before every annealing step in any case, because that is how the walk is cooled.
+The temperature of the walk is not the physical temperature of the chip, which stays the same; it is lowered by making all biases and couplings stronger in proportion, which has the same effect on the probabilities.
+A run on a TSU is thus the flash-sample-read cycle of Fig~\ref{fig:thermo-overview}b repeated ten times, and the cost of these writes and reads will turn out to dominate the energy of the chip.
+A future TSU with a mechanism of its own for changing its biases and couplings over time would need less communication with the host, and would save correspondingly more energy.
+
+\subsection*{Optimization quality}\label{sec:results_quality}
+
+How good are the sequences that the three algorithms find?
+For this benchmark there is an absolute reference.
+Because the loss links only adjacent positions, apart from the GC term, its exact minimum can be computed by dynamic programming, a classical method that involves no sampling (see Methods).
+Table~\ref{tab:scores} compares the three algorithms with this minimum, for two settings of the weights: the standard weights of Fox et al., under which the GC criterion has almost no influence, and a harder setting in which it is weighted strongly enough to constrain the solution, which tests the treatment of GC content just described.
+Each algorithm was run 512 times from independent random starting sequences; we call each such run a chain.
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Loss reached by each algorithm on the SARS-CoV-2 spike protein ($L = 1{,}273$) under two settings of the weights.}}
+\begin{tabular}{llcc}
+\toprule
+Setting & Algorithm & Mean loss $\pm$ std & Best loss \\
+\midrule
+\multirow{4}{*}{Standard (Fox)} & Potts sampler (10 sweeps) & $234.6 \pm 0.2$ & 234.0 \\
+ & Ising sampler ($2 \times 10^4$ sweeps) & $243.0 \pm 0.8$ & 240.5 \\
+ & Genetic algorithm (tuned) & $234.8 \pm 0.4$ & 233.9 \\
+ & Exact minimum (dynamic programming) & & 233.5 \\
+\midrule
+\multirow{4}{*}{Hard} & Potts sampler (10 sweeps) & $445.2 \pm 1.0$ & 444.0 \\
+ & Ising sampler ($4 \times 10^4$ sweeps) & $452.8 \pm 1.1$ & 449.2 \\
+ & Genetic algorithm (tuned) & $446.4 \pm 1.0$ & 444.4 \\
+ & Exact minimum (dynamic programming) & & 443.4 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft} Final loss as mean $\pm$ standard deviation over 512 independent chains, and the lowest loss found by any chain. Lower is better. Under the hard weights the Ising sampler was given twice as many sweeps. Note~C in \nameref{S1_Text} gives the weights of the two settings.
+\end{flushleft}
+\label{tab:scores}
+\end{table}
+
+On average the Potts sampler and the GA end within 0.7\% of the minimum under both settings.
+The Ising sampler ends 4.1\% above it under the standard weights and 2.1\% under the hard ones; we attribute this gap to the binary encoding.
+For scale, a sequence whose codons are chosen at random has a loss of about 570 under the standard weights and about 1,110 under the hard ones, so all three algorithms cover more than 97\% of the way from a random sequence to the minimum.
+The three algorithms therefore find sequences of comparable quality, with the Ising sampler slightly behind.
+What distinguishes them is the energy they consume and, for the Ising sampler, the hardware it would run on.
+
+\subsection*{Hardware requirements and footprint}\label{sec:results_scaling}
+
+Before turning to energy, we ask what chip the Ising sampler would need, and how that chip compares with one that exists as a design.
+It needs a p-bit for every binary variable and a programmable coupling for every pair of variables that interact, and coupled p-bits must lie close enough together to be wired to one another.
+For the spike protein this means $3{,}147$ p-bits and $9{,}557$ couplings.
+No p-bit has more than 12 couplings (6.1 on average), and all of them are short: if the p-bits are laid out as a strip with one column per amino acid position and up to five rows, each p-bit couples only to its vertical neighbors and to the p-bits of the two adjacent columns.
+Counted in p-bit spacings, no coupling is then longer than the longest one of the reference design~\cite{amico2026thermalizing}.
+
+The reference design shows what such an array costs in silicon.
+It holds $269{,}568$ p-bits~\cite{extropic2026z1}, each with programmable couplings to 16 neighbors and local memory for its parameters, together with the clock distribution, data converters and input/output circuitry, on a die of 10~mm by 11~mm.
+Our $3{,}147$ p-bits are 1.2\% of that number and need fewer couplings each, so at the same density, and with the supporting circuitry counted in proportion, the spike protein problem would occupy about 1.3~mm\textsuperscript{2}.
+The remaining area could hold longer sequences, or many independent chains of the same problem running in parallel.
+
+The wiring, however, would have to differ.
+Two coupled p-bits cannot be updated at the same moment, because each needs the current value of the other.
+A chip therefore divides its p-bits into groups that contain no coupled pair and updates the groups in turn.
+The couplings of the reference design form a fixed lattice for which two groups suffice~\cite{amico2026thermalizing}.
+Our couplings need four: two adjacent p-bits of one position and two adjacent p-bits of the next are all coupled to one another, so each of the four must be in a group of its own (Fig~\ref{fig:codons-to-ising}c).
+The energy estimates below are therefore for a chip with the cells of the reference design, but with local wiring that matches the strip layout above and with four update groups.
+Running the problem on the reference design as it is would instead require embedding the graph in its lattice, at a cost in p-bits and sampling time that we have not studied.
+
+\subsection*{Energy consumption}\label{sec:results_energy}
+
+We now ask how much electrical energy one optimization run consumes, that is, one chain taken from a random starting sequence to its final sequence under the standard weights.
+For the TSU we estimate this energy from the published figures of the reference design, and for conventional hardware we measure it.
+Fig~\ref{fig:energy-bar} shows the result; the rest of this section explains where its numbers come from.
+
+\begin{figure}[!h]
+\caption{\textbf{Energy per optimization run on a thermodynamic chip and on conventional hardware.}
+The two TSU markers are estimates from the per-operation energies of the reference design, for sampling alone and with programming and readout included. For GPUs, each marker is the measured energy per chain of one of five devices at its most favorable number of parallel chains, and the line spans their range; the CPU marker is a native implementation with all cores busy. The scale is logarithmic, with a factor of 1,000 between gridlines.}
+\label{fig:energy-bar}
+\end{figure}
+
+\paragraph{Thermodynamic chip.}
+A run of the Ising sampler on a TSU consists of three kinds of operation.
+Before each of the $n_a = 10$ annealing steps, the host \emph{writes} new biases and couplings to the chip.
+The chip then samples: it \emph{updates} each of its $N = 3{,}147$ p-bits once per sweep, for $n_s = 2 \times 10^4$ sweeps over the whole run.
+After each annealing step the host \emph{reads} the state of the p-bits.
+
+For each operation, the analysis of the reference design~\cite{amico2026thermalizing} gives the energy that the chip spends on one p-bit (Table~\ref{tab:tsu-breakdown}).
+The update energy $E_\text{update}$ is the cost of the chip's own computation: generating the random bit, working out the bias from the values of the neighbors, and passing the new value on to them.
+The write energy $E_\text{write}$ and the read energy $E_\text{read}$ are the cost, on the chip's side, of its communication with the host computer: receiving the biases and couplings of one p-bit and carrying them to its memory, and sending the value of one p-bit off the chip.
+What the host itself consumes, at its end of this exchange and in computing the values it sends, is not included.
+The energy of a run is then
+\begin{equation}
+\label{eq:tsu-energy}
+E_\text{TSU} = N \left( n_s E_\text{update} + n_a E_\text{write} + n_a E_\text{read} \right) \approx 5.8~\text{\textmu J}.
+\end{equation}
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Estimated energy of one run of the Ising sampler on the thermodynamic chip.}}
+\begin{tabular}{lllll}
+\toprule
+Operation & What it pays for & Energy per p-bit & Times per run & Energy per run \\
+\midrule
+Update, $E_\text{update}$ & The chip's own computation & 14.2~fJ & $n_s = 2 \times 10^4$ & 0.89~\textmu J \\
+Write, $E_\text{write}$ & Programming (host to chip) & 153.6~pJ & $n_a = 10$ & 4.83~\textmu J \\
+Read, $E_\text{read}$ & Readout (chip to host) & 1.69~pJ & $n_a = 10$ & 0.05~\textmu J \\
+\midrule
+Total, $E_\text{TSU}$ & & & & 5.8~\textmu J \\
+\bottomrule
+\end{tabular}
+\begin{flushleft} The energies per p-bit are those estimated for the reference design from circuit simulation~\cite{amico2026thermalizing}; the update energy is twice the published 7.09~fJ, because our chip needs four update groups and not two (see Methods). Each is multiplied by the number of p-bits, $N = 3{,}147$, and by the number of times the operation occurs in a run. Units: $1~\text{fJ} = 10^{-15}~\text{J}$, $1~\text{pJ} = 10^{-12}~\text{J}$ and $1~\text{\textmu J} = 10^{-6}~\text{J}$.
+\end{flushleft}
+\label{tab:tsu-breakdown}
+\end{table}
+
+Programming the chip accounts for more than four fifths of the total, and sampling for less than a sixth.
+A write carries all the biases and couplings of a p-bit onto the chip and across it to the p-bit's memory, whereas an update involves only the p-bit and its neighbors, and one write costs as much as about $10^4$ updates.
+Because sampling is the smaller part, the estimate depends little on the number of sweeps: with the $4 \times 10^4$ sweeps of the hard setting it would be about 6.7~\textmu J.
+The estimate is a best case: like the GPU figures below, it is for a fully used device, with the rest of the chip busy with other chains. The Discussion lists the assumptions.
+
+\paragraph{Conventional hardware.}
+We ran all three algorithms, with the settings of Table~\ref{tab:scores}, on five NVIDIA GPUs, from a laptop model to a data-center model, and read each GPU's own energy counter while it executed complete runs back to back.
+A single chain occupies only a small part of a GPU, and most of the energy then goes into keeping the device powered and not into the computation.
+We therefore also let each GPU run many independent chains at once (up to tens of thousands for the two samplers), and report the lowest energy per chain that it reached.
+This is the most favorable case for our implementation on each GPU, the counterpart of a fully used chip; the programs themselves are straightforward implementations that are not tuned to each device (Note~B in \nameref{S1_Text} estimates from operation counts how far below these figures a tuned program could come).
+
+To cover CPUs as well, we wrote a native multithreaded implementation of the Potts sampler, the cheapest of the three algorithms, and measured the energy of a 24-core laptop processor in the same way, with all cores running chains.
+Table~\ref{tab:energy} gives the numbers behind Fig~\ref{fig:energy-bar}.
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Energy per optimization run (one chain) on the spike protein, standard weights.}}
+\begin{tabular}{llll}
+\toprule
+Hardware & Algorithm & Energy per run & Ratio to TSU \\
+\midrule
+TSU (estimate) & Ising sampler, sampling only & 0.89~\textmu J & \\
+TSU (estimate) & Ising sampler, with programming and readout & 5.8~\textmu J & 1 \\
+\midrule
+GPU (measured) & Potts sampler & 0.67--1.6~mJ & $(1.2\text{--}2.7) \times 10^2$ \\
+CPU (measured) & Potts sampler & 1.7~mJ & $3.0 \times 10^2$ \\
+GPU (measured) & Ising sampler & 0.64--1.6~J & $(1.1\text{--}2.7) \times 10^5$ \\
+GPU (measured) & Genetic algorithm & 2.4--7.6~J & $(0.4\text{--}1.3) \times 10^6$ \\
+\bottomrule
+\end{tabular}
+\begin{flushleft} TSU figures are the estimates of Table~\ref{tab:tsu-breakdown}. GPU figures are the measured energy per chain at the most favorable number of parallel chains, given as the range over five GPUs; the CPU figure is for a native implementation using all cores. No figure includes the host computer. Note~B in \nameref{S1_Text} lists every device and the measurements with a single chain.
+\end{flushleft}
+\label{tab:energy}
+\end{table}
+
+Three comparisons can be read from Table~\ref{tab:energy}.
+Like for like, the Ising sampler on a TSU is estimated to need about $10^5$ times less energy than the same sampler on a GPU.
+Against the GA, the conventional baseline, the factor is about $10^6$.
+The third comparison is with the cheapest conventional sampler we found, the Potts sampler on a GPU or a CPU, and here the factor is between $10^2$ and $3 \times 10^2$: the Potts sampler uses $2{,}000$ times fewer sweeps than the Ising sampler, which offsets most of the advantage of the hardware.
+
+\section*{Discussion}\label{sec:discussion}
+
+We have followed one problem from pharmaceutical practice from its formulation to an estimate of what it would cost on thermodynamic hardware: about 6~\textmu J per run, with programming and readout included.
+
+Most of this energy goes into rewriting the chip's parameters between annealing steps and not into sampling, so this is where improvements would matter most.
+An annealing schedule with fewer steps would reduce the cost, possibly at some loss of quality, and so would the on-chip mechanism for changing the parameters that was mentioned above.
+
+The algorithm matters as much as the hardware: the Potts sampler solves the same problem with $2{,}000$ times fewer sweeps than the Ising sampler and finds better sequences, because it does not pay for the binary encoding.
+Hardware whose elements choose among several states directly could run it natively, and a Potts annealer built from discrete components has been demonstrated~\cite{whitehead2023}.
+No such chip has been designed, however, which is why we estimated the cost of the Ising sampler on p-bit hardware; Note~B in \nameref{S1_Text} gives a rough estimate of what a Potts chip could gain.
+
+Nor is the Ising sampler tied to the chip considered here: any machine that performs Gibbs sampling on a sparse Ising model of this shape could run it.
+Table~\ref{tab:other-hardware} lists the energy per p-bit update that has been reported for three other kinds of p-bit hardware, and what the $6.3 \times 10^7$ updates of one run would cost at each figure.
+The two devices that exist need tens to thousands of times more energy per update than the simulated figure of the reference design; only the projection for magnetic tunnel junctions comes close to it.
+Ising machines of other kinds, such as digital annealers, coherent Ising machines and quantum annealers, work differently and report energy for whole systems~\cite{mohseni2022ising}, so they cannot be compared in this way.
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Sampling energy of one run of the Ising sampler on different probabilistic hardware.}}
+\begin{tabular}{llll}
+\toprule
+Hardware & Energy per update & Energy per run & Basis \\
+\midrule
+FPGA-based p-bits~\cite{aadit2022sim, chowdhury2025pbit} & 50~pJ & 3~mJ & Working device \\
+65~nm CMOS p-bit chip~\cite{li2026pbit} & 0.54~pJ & 34~\textmu J & Working device \\
+Magnetic tunnel junction p-bits~\cite{chowdhury2025pbit} & 20~fJ & 1.3~\textmu J & Projected \\
+TSU reference design, as used here~\cite{amico2026thermalizing} & 14.2~fJ & 0.89~\textmu J & Simulated \\
+\bottomrule
+\end{tabular}
+\begin{flushleft} Energy per update of one p-bit as reported in the cited works, and the energy of the $6.3 \times 10^7$ updates of one run at that figure. The basis says whether the figure is reported for a working device, projected for a future one, or obtained from circuit simulation of a design. Programming and readout are not included in any row. The 65~nm chip has up to 1,440 p-bits with at most six one-bit couplings each, fewer and coarser than this problem needs.
+\end{flushleft}
+\label{tab:other-hardware}
+\end{table}
+
+Our estimates have three main limitations.
+
+\paragraph{The chip figures are best-case estimates.}
+They come from circuit simulation of a design and not from measurements of a fabricated chip.
+They leave out the calibration of the chip before use, and any power that the p-bits draw while the chip is being written and read.
+They also assume three things.
+The wiring is matched to the problem.
+The chip's other p-bits are busy with other chains; a run that had the chip to itself would also pay for the circuitry that all p-bits share.
+And the interface writes and reads only the p-bits in use, whereas the reference design accesses a whole block at a time~\cite{amico2026thermalizing}, so that a small problem alone on it would pay for p-bits it does not use.
+We also did not model the finite range and precision of the couplings or the variability between devices.
+
+\paragraph{The host computer is not counted.}
+No figure includes the host computer, but the two exclusions differ in kind.
+On the conventional side the GPU or the CPU does all of the computation, and we leave out only the machine around it.
+On the chip side the host computer does part of the algorithm: for every annealing step it computes about $12{,}700$ biases and couplings and sends them to the chip, and it adjusts the GC bias from the state it reads back.
+We did not design or measure such a host.
+As a rough guide, its share is about $10^5$ arithmetic operations per run, a tenth of the operations of a whole run of the Potts sampler.
+At the energy per operation of that run, about 1~mJ in all, a general-purpose host would spend of the order of 0.1~mJ on its share, far more than the chip itself.
+Our figures thus compare devices and not complete systems: for a system to keep the chip's advantage, its host must be comparably frugal, for example a small dedicated controller, or one host shared among many chips.
+
+\paragraph{The benchmark is easy.}
+Because the loss links only adjacent positions, apart from the GC term, dynamic programming finds its exact minimum, and cheaply: under the standard weights a single pass costs about 0.3~mJ of CPU energy (Note~B in \nameref{S1_Text}), less than any of the samplers on conventional hardware, though still some fifty times the chip estimate.
+This makes the benchmark convenient, since every method can be judged against the true minimum, but it is not a problem for which sampling is needed.
+Sampling matters for the richer loss functions of production pipelines: terms such as mRNA secondary structure~\cite{fox2021mrna} couple distant positions, so the simple recursion used here no longer applies (the exact algorithms that handle folding are far more costly~\cite{zhang2023lineardesign}).
+A sampler is not restricted in principle to adjacent positions: any term that can be written, exactly or approximately, through pairwise couplings can be added to it.
+Whether folding can be captured in this way, and how to lay longer-range couplings out on sparse hardware, remain to be worked out.
+We also studied a single protein.
+Finally, codon optimization is not the computational bottleneck of drug development; we chose it because it is concrete and accessible.
+
+\paragraph{Outlook.}
+The same path applies to the other sampling-intensive problems of drug development.
+Which problems and algorithms justify such hardware, and how a chip should be wired for them, are questions for the researchers who work on those problems, and we hope that this example helps to answer them.
+
+\section*{Methods}
+
+\subsection*{Loss function}
+\label{sec:methods_codon_opt}
+
+Given a protein of $L$ amino acids, we choose at each position $p$ a codon $c_p$ from the set $S_p$ of synonymous codons of the amino acid at that position, which has between one and six elements.
+The loss of the resulting sequence is the weighted sum of three terms~\cite{fox2021mrna},
+\begin{equation}
+\label{eq:energy}
+\begin{split}
+\mathcal{L}(c_1, \ldots, c_L) &= w_f \sum_{p=1}^{L} u(c_p) + w_R \sum_{p=1}^{L-1} r(c_p, c_{p+1}) \\
+&\quad + w_\text{GC} {\bigg( \frac{1}{3L} \sum_{p=1}^{L} g(c_p) - \rho_T \bigg)}^{\!2},
+\end{split}
+\end{equation}
+one for each criterion:
+\begin{itemize}
+\item \emph{Codon usage.} The function $u(c) = |\log(f(c) / f_\text{max})|$ measures how rare codon $c$ is in the host organism, where $f(c)$ is its frequency in that organism's codon usage table~\cite{nakamura2000codon} and $f_\text{max}$ that of the most common codon for the same amino acid. This term treats every position separately.
+\item \emph{Repeats.} The function $r(c_p, c_{p+1}) = {m(c_p, c_{p+1})}^2 - 1$ penalizes runs of identical nucleotides, where $m$ is the length of the longest such run in the six nucleotides of the two codons. This term links adjacent positions only.
+\item \emph{GC content.} The function $g(c) \in \{0, 1, 2, 3\}$ counts the G and C nucleotides of codon $c$, and the term penalizes the deviation of the GC fraction of the whole sequence from a target $\rho_T$. This term links all positions.
+\end{itemize}
+The weights $w_f$, $w_R$ and $w_\text{GC}$ and the target $\rho_T$ are those of Fox et al.~\cite{fox2021mrna}; we call this the standard setting, and all energy figures are for it.
+Under the standard weights the GC term is small compared with the other two (it is at most 0.25, where the total loss is about 234).
+We therefore also report optimization quality for a hard setting, in which $w_\text{GC}$ is large enough for the GC term to constrain the solution and $w_R$ is doubled.
+Note~C in \nameref{S1_Text} lists the values of both settings.
+
+\subsection*{Exact minimum}
+\label{sec:methods_exact}
+
+To judge the three algorithms we computed the true minimum of the loss.
+Without the GC term, Eq~(\ref{eq:energy}) contains only terms of single positions and of adjacent positions, and the Viterbi algorithm~\cite{viterbi1967}, a form of dynamic programming, minimizes such a function exactly in one pass over the positions.
+The GC term depends on the sequence only through its total GC count, so the method stays exact if the running count is carried along: for each position, codon and count we store the lowest loss of a partial sequence that ends there, and at the last position we add the GC term for each count and take the minimum.
+This gives the exact minima in Table~\ref{tab:scores}.
+Under the standard weights, where the GC term is negligible, a single Viterbi pass that ignores it already attains this minimum; Note~B in \nameref{S1_Text} reports its time and energy on a CPU.
+
+\subsection*{Potts sampler}
+\label{sec:methods_potts}
+
+In the Potts model~\cite{wu1982potts}, each position $p$ is a variable $x_p$ whose states are the synonymous codons of its amino acid.
+Leaving the GC term aside for the moment, the loss is
+\begin{equation}
+\label{eq:potts}
+\mathcal{L}_\text{Potts}(x_1, \ldots, x_L) = \sum_{p=1}^{L} h_p(x_p) + \sum_{p=1}^{L-1} J_p(x_p, x_{p+1}),
+\end{equation}
+where the biases $h_p$ come from the codon usage term and the interactions $J_p$ from the repeat penalty.
+A Gibbs update of position $p$ replaces its state by state $k$ with probability
+\begin{equation}
+\label{eq:gibbs}
+\Pr(x_p = k) \propto \exp\!\Big( {-\beta} \big[ h_p(k) + J_{p-1}(x_{p-1}, k) + J_p(k, x_{p+1}) \big] \Big),
+\end{equation}
+where $\beta$ is the inverse temperature and the bracket is the part of the loss that depends on $x_p$.
+Each position interacts only with its two neighbors, so the even-numbered positions do not interact with one another and can all be updated in parallel, and likewise the odd-numbered ones.
+One sweep updates the even positions and then the odd positions.
+
+\subsection*{Ising sampler and domain-wall encoding}
+\label{sec:methods_ising}
+
+To run on p-bits, each Potts variable with $K$ states is represented by $K{-}1$ binary spins $s_1, \ldots, s_{K-1} \in \{-1, +1\}$, one per p-bit, using domain-wall encoding (DWE)~\cite{chancellor2019dwc, berwald2022dwc, chen2021dwc}.
+State $k$, with $k = 0, \ldots, K{-}1$, corresponds to the pattern $s_1 = \cdots = s_k = +1$ and $s_{k+1} = \cdots = s_{K-1} = -1$, and the boundary between the two blocks, the domain wall, encodes the state (Fig~\ref{fig:codons-to-ising}b).
+Patterns in which a $-1$ is followed by a $+1$ correspond to no codon.
+They are penalized by couplings of strength $P/4$ between consecutive spins of a position, which add $P$ to the loss for each such defect.
+The biases and interactions of the Potts model translate exactly into biases and couplings of the spins.
+Note~A in \nameref{S1_Text} gives the derivation and compares DWE with the more common one-hot encoding~\cite{lucas2014ising}, which needs more spins and couplings and slows the sampler down.
+
+For the spike protein the encoding gives an Ising model of $N = 3{,}147$ spins, on average 2.5 per position.
+Its spins can be updated in four groups, defined by whether the position, and the index of the spin within the position, are even or odd.
+A single spin flip moves a variable to an adjacent state, so the order of the codons within a position matters; we order them by their GC count, which makes adjacent states similar in GC content (Note~D in \nameref{S1_Text}).
+
+\subsection*{Annealing schedule}\label{sec:methods_annealing}
+
+Both samplers use simulated annealing~\cite{kirkpatrick1983sa}: the inverse temperature $\beta$ rises geometrically from a low to a high value over $n_a = 10$ annealing steps, and a fixed number of sweeps is performed at each step, one for the Potts sampler and $2{,}000$ for the Ising sampler under the standard weights.
+
+In the Ising sampler the penalty strength $P$ is raised during the run as well.
+A low $P$ at the beginning lets the sampler pass through invalid patterns as shortcuts between valid ones, and a high $P$ at the end ensures that the final pattern is valid.
+On a TSU this needs no extra writes, since all biases and couplings are rewritten at every annealing step anyway.
+Note~C in \nameref{S1_Text} gives the schedules and the values of all parameters.
+
+\subsection*{GC content}\label{sec:methods_gc}
+
+The GC term of Eq~(\ref{eq:energy}) links all positions, so it cannot be written as couplings between neighbors.
+We replace it, for the duration of one annealing step, by a linear term: a coefficient $\lambda$ shifts the bias of every codon in proportion to its number of G and C nucleotides.
+After each annealing step, $\lambda$ is moved in proportion to the deviation of the sequence's GC fraction from the target $\rho_T$, so that the next step favors codons rich in G and C if the fraction is too low and disfavors them if it is too high.
+Every chain has its own $\lambda$.
+Note~D in \nameref{S1_Text} gives the update rule, a bound that keeps the linear term from becoming stronger than the quadratic term it replaces, and the reason why the simpler choice, setting $\lambda$ at each step to the slope of the quadratic term, is unstable.
+
+\subsection*{Genetic algorithm baseline}\label{sec:methods_ga}
+
+Genetic algorithms are widely used for codon optimization~\cite{fox2021mrna, sandhu2008gasco}.
+We reimplemented the GA of Fox et al.~\cite{fox2021mrna} in JAX, a Python library for array computing on GPUs, with the loop over generations compiled as a whole and many chains run in parallel.
+We then tuned its population size, number of survivors and mutation rate on the spike protein.
+The tuning matters: with the mutation rate found in the code of Fox et al., the losses are substantially worse.
+Note~C in \nameref{S1_Text} lists the parameters and describes the tuning.
+
+\subsection*{Energy estimation}\label{sec:methods_energy}
+
+\paragraph{Thermodynamic chip.}
+The energies per p-bit in Table~\ref{tab:tsu-breakdown} come from the analysis of the reference design (Extropic's Z1) in Appendix~B of~\cite{amico2026thermalizing}, which is based on circuit simulation of the design's blocks and averaged over a full chip.
+The published update energy of 7.09~fJ is for the design's maximum update rate of 50~MHz and for two update groups.
+Besides the operations named in the Results, with 16 neighbors per p-bit, it covers the clock, the local memory that holds the p-bit's parameters, and the p-bit's share of the analog circuitry common to the whole chip.
+With four groups each p-bit is updated half as often while most of these circuits stay powered, and we therefore use twice the figure, 14.2~fJ.
+The doubling is on the safe side, since the energy of sending the new state to the neighbors does not grow with the waiting time, and our p-bits have at most 12 neighbors where those of the reference design have 16.
+The write and read energies include the chip's input and output drivers.
+Note~B in \nameref{S1_Text} lists the assumptions behind the estimate and relates it to the estimate in the preprint of this work (arXiv:2606.17327).
+
+\paragraph{Conventional hardware.}
+For each algorithm and each number of chains per call, from 1 to $32{,}768$ ($4{,}096$ for the GA), we compiled one function that performs a complete optimization of that many independent chains in single precision, and called it back to back for at least 20~s.
+The increase of the GPU's own energy counter over this window, divided by the number of chains completed, is the energy per chain (for the laptop GPU, whose counter proved unreliable, we used the mean sampled power times the duration).
+It is the energy of the whole GPU board, including its idle draw, and of nothing else in the machine.
+Every configuration reproduced the losses of Table~\ref{tab:scores}.
+The five GPUs are an RTX~3090, an A100, an RTX~PRO~6000 Blackwell Max-Q, a B300 and a laptop RTX~4080.
+The CPU baseline is a C implementation of the same Potts annealing run, parallelized over chains, on an Intel Core i9-13900HX, with the energy read from the CPU package's energy counter.
+Note~B in \nameref{S1_Text} gives the full protocol and the results for each device.
+
+\subsection*{Use of AI tools}
+
+The authors used the AI model Claude (Anthropic) to revise the wording of the original manuscript, to write parts of the optimizer code and the code for the energy measurements, their analysis and the exact minimum, to search the literature on probabilistic hardware, and, during peer review, to draft and revise text and to check numbers and references against their sources.
+The authors verified that the measurement code reproduces the losses of Table~\ref{tab:scores}, reviewed all text, numbers and references, and take full responsibility for them.
+
+\subsection*{Code and data availability}
+
+The code of the three optimizers, the measurement scripts and the raw results of the energy measurements are available at \url{https://github.com/extropic-ai/codon_opt} under an open-source license.
+
+\section*{Supporting information}
+
+\paragraph*{S1 Text.}
+\label{S1_Text}
+{\bf Supplementary notes.} Note~A: derivation of the domain-wall encoding. Note~B: energy estimates and measurements in detail, with the results for each GPU and for the CPU, and an estimate for a hypothetical Potts chip. Note~C: parameters of all methods. Note~D: derivation and stability analysis of the treatment of GC content.
+
+\section*{Acknowledgments}
+
+We thank Ashwin Gopal and Akhil Garlapati for the energy and area figures of the hardware and for discussions of how they apply to this problem, Nahuel Freitas for the energy model of a Potts cell, and Mia Chen for the illustrations in Figs~\ref{fig:thermo-overview} and~\ref{fig:codons-to-ising}.
+
+\nolinenumbers
+
+\bibliography{refs}
+
+\end{document}
