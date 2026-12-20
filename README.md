@@ -2,9 +2,10 @@
 
 This repository is the companion code for the paper **"Energy-Efficient Codon
 Optimization on Thermodynamic Hardware"** (A. Jelinčič and R. C. Walker, Extropic).
-The manuscript is included in [`paper/`](paper/) (`paper/main.pdf` and
-`paper/supplement.pdf`); it is available as [arXiv:2606.17327](https://arxiv.org/abs/2606.17327)
-and has been submitted to a journal.
+The manuscript is included in [`paper/`](paper/): the revised version of December 2026 in
+[`paper/plos/`](paper/plos/) (`manuscript_with_figures.pdf` and `S1_Text.pdf`), and the first
+version, which is [arXiv:2606.17327](https://arxiv.org/abs/2606.17327), as `paper/main.pdf` and
+`paper/supplement.pdf`. The paper has been submitted to a journal.
 
 The paper formulates mRNA **codon optimization** as sampling from a probabilistic
 graphical model and maps it onto a **Thermodynamic Sampling Unit (TSU)** — a
@@ -15,8 +16,8 @@ spike protein and finds they reach comparable solution quality.
 The energy analysis has been redone since the first version of the manuscript. With the
 energy of programming the chip and reading it out counted, a TSU is estimated to need about
 6 µJ per optimization run, against about 1 mJ to several joules measured on GPUs, depending
-on the algorithm (see [`bench/`](bench/)). The manuscript in `paper/` is the first version
-and still states the earlier estimate.
+on the algorithm (see [`bench/`](bench/)). The revised manuscript in `paper/plos/` gives
+these figures; the first version (`paper/main.pdf`) still states the earlier estimate.
 
 This code provides those three approaches so that readers can reproduce, inspect, and
 experiment with them:
@@ -211,7 +212,8 @@ codon_opt/                # repository root — run scripts from here
   qodon/                  # Genetic-algorithm baseline (Fox et al.) + our JAX reimplementation (GPL-3.0)
   bench/                  # GPU/CPU energy benchmark and its results (see bench/README.md)
   tests/                  # Codon-specific tests (pytest)
-  paper/                  # LaTeX source + compiled PDF of the companion paper
+  paper/                  # LaTeX source + compiled PDF of the companion paper (first version)
+    plos/                 # Revised version: sources, PDFs, figure files, figure and table scripts
   LICENSE                 # Apache License 2.0 (the code outside qodon/)
 ```
 
@@ -424,9 +426,8 @@ print(SeqScorer(result.n_seq).score)
 ## GPU energy benchmark
 
 [`bench/`](bench/) holds the measurement scripts for the GPU and CPU energy figures of the
-revised version of the paper (`paper/` still holds the originally submitted version) and the
-raw results of every run: `gpu_energy_benchmark.py` times the three optimisers on one
-GPU (or the CPU) and records the GPU's own energy counter and power readings, for a sweep of
+revised version of the paper (`paper/plos/`) and the raw results of every run:
+`gpu_energy_benchmark.py` times the three optimisers on one GPU (or the CPU) and records the GPU's own energy counter and power readings, for a sweep of
 chain counts; `cpu/` holds a native C implementation of the Potts annealing run with a RAPL
 energy measurement and the exact optimum of the objective; `results/` holds the output
 directories of the runs on five GPUs (RTX 3090, A100, RTX PRO 6000 Blackwell, RTX 4080 laptop,
@@ -449,8 +450,8 @@ our reimplementation of it in `qodon/fast_ga/`, is licensed under the
 [GNU General Public License v3.0](qodon/LICENSE) or later, as the code it derives from is.
 The two licences are compatible; a program that combines code from both (for example the GA
 benchmark in `bench/`) is subject to the terms of the GPL.
-These licences cover the code. They do not cover the manuscript and figures in `paper/` or
-the article `qodon/original_paper.pdf`.
+These licences cover the code, including the scripts in `paper/plos/`. They do not cover the
+manuscript and figures in `paper/` or the article `qodon/original_paper.pdf`.
 
 ---
 
