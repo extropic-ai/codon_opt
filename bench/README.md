@@ -177,9 +177,9 @@ measurement keeps its meaning.
 
 **Change these freely**, and say in `NOTES.md` what you changed:
 
-- *The environment.* `uv.lock` pins JAX 0.11.2 with the CUDA 12.9 runtime wheels, which ran on
-  a Blackwell workstation GPU (RTX PRO 6000, driver 580). If your system needs another JAX or
-  CUDA build
+- *The environment.* `uv.lock` pins JAX 0.12.1 with the CUDA 12.9 runtime wheels. (The earlier pin,
+  JAX 0.11.2 with the same wheels, ran on a Blackwell workstation GPU: RTX PRO 6000, driver 580.)
+  If your system needs another JAX or CUDA build
   (for example `jax[cuda13]`), change the `gpu` group in `pyproject.toml`; the versions used
   are recorded in `results.json`. If `uv run` cannot be used, `.venv/bin/python` works too.
 - *How the job is launched*: a scheduler script, a container, a different GPU index.
